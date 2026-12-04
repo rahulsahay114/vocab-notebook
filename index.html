@@ -1,0 +1,5059 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vocab Cluster Flashcard Test — Lists 1–4 + Custom Lists</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-desk: #f3efe6;
+      --bg-paper: #fcfaf5;
+      --bg-paper-elevated: #ffffff;
+      --bg-paper-tinted: #f7f3e8;
+      --ruled-line: #e2e8f0;
+      --margin-red: #fca5a5;
+      --margin-red-strong: #ef4444;
+      --ink-primary: #1e293b;
+      --ink-secondary: #475569;
+      --ink-muted: #64748b;
+      --border-subtle: #cbd5e1;
+      --border-strong: #94a3b8;
+      --accent-indigo: #3652d9;
+      --accent-indigo-hover: #2941b8;
+      --accent-indigo-bg: #eef2ff;
+      --accent-indigo-border: #c7d2fe;
+      --accent-emerald: #059669;
+      --accent-emerald-bg: #ecfdf5;
+      --accent-emerald-border: #a7f3d0;
+      --accent-amber: #d97706;
+      --accent-amber-bg: #fffbeb;
+      --accent-amber-border: #fde68a;
+      --accent-rose: #dc2626;
+      --accent-rose-bg: #fef2f2;
+      --accent-rose-border: #fecaca;
+      --shadow-card: 0 12px 30px -8px rgba(30, 41, 59, 0.12), 0 4px 10px -4px rgba(30, 41, 59, 0.06);
+      --shadow-soft: 0 2px 8px rgba(30, 41, 59, 0.06);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --radius-pill: 9999px;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-hand: 'Caveat', cursive;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: var(--font-sans);
+      background-color: var(--bg-desk);
+      background-image:
+        radial-gradient(rgba(148, 163, 184, 0.16) 1px, transparent 0);
+      background-size: 20px 20px;
+      color: var(--ink-primary);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--accent-indigo);
+      outline-offset: 2px;
+    }
+
+    .app-shell {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 18px 14px 56px;
+    }
+
+    /* Ruled Notebook Header */
+    .notebook-header {
+      position: relative;
+      background-color: var(--bg-paper);
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 31px,
+        rgba(203, 213, 225, 0.45) 32px
+      );
+      border: 1.5px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      padding: 20px 20px 18px 28px;
+      margin-bottom: 18px;
+      overflow: hidden;
+    }
+
+    .notebook-header::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 16px;
+      width: 2px;
+      background: var(--margin-red);
+      pointer-events: none;
+    }
+
+    .header-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .title-group h1 {
+      margin: 0;
+      font-size: clamp(1.35rem, 2.8vw, 1.85rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink-primary);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .hand-accent {
+      font-family: var(--font-hand);
+      font-size: 1.35em;
+      font-weight: 700;
+      color: var(--accent-indigo);
+      line-height: 1;
+    }
+
+    .subtitle {
+      margin: 4px 0 0;
+      font-size: 0.85rem;
+      color: var(--ink-secondary);
+      font-weight: 500;
+    }
+
+    .header-utility-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn-accent {
+      background: var(--accent-indigo);
+      border: 1.5px solid var(--accent-indigo);
+      color: #ffffff;
+      border-radius: var(--radius-sm);
+      padding: 7px 14px;
+      min-height: 36px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 12px -2px rgba(54, 82, 217, 0.35);
+    }
+
+    .btn-accent:hover {
+      background: var(--accent-indigo-hover);
+      border-color: var(--accent-indigo-hover);
+    }
+
+    .btn-ghost {
+      background: var(--bg-paper-elevated);
+      border: 1.5px solid var(--border-subtle);
+      color: var(--ink-secondary);
+      border-radius: var(--radius-sm);
+      padding: 7px 12px;
+      min-height: 36px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--accent-indigo-border);
+      color: var(--accent-indigo);
+    }
+
+    .btn-ghost.active {
+      background: var(--accent-indigo-bg);
+      border-color: var(--accent-indigo);
+      color: var(--accent-indigo);
+    }
+
+    .btn-danger-ghost {
+      background: var(--accent-rose-bg);
+      border: 1.5px solid var(--accent-rose-border);
+      color: var(--accent-rose);
+      border-radius: var(--radius-sm);
+      padding: 6px 11px;
+      min-height: 32px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .btn-danger-ghost:hover {
+      background: #fee2e2;
+      border-color: var(--accent-rose);
+    }
+
+    /* Mastery Progress Strip */
+    .mastery-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      margin-bottom: 12px;
+    }
+
+    .mastery-label {
+      font-size: 0.83rem;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+    }
+
+    .mastery-label strong {
+      color: var(--ink-primary);
+    }
+
+    .progress-track {
+      flex: 1;
+      min-width: 140px;
+      height: 9px;
+      background: #e2e8f0;
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #10b981, #059669);
+      border-radius: var(--radius-pill);
+      transition: width 0.3s ease;
+    }
+
+    .mini-stat {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+    }
+
+    .mini-stat.practice {
+      background: var(--accent-amber-bg);
+      color: var(--accent-amber);
+      border: 1px solid var(--accent-amber-border);
+    }
+
+    /* Inline Reset Bar */
+    .reset-confirm-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: var(--accent-rose-bg);
+      border: 1.5px solid var(--accent-rose-border);
+      color: var(--accent-rose);
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .reset-confirm-bar.open {
+      display: flex;
+    }
+
+    .reset-confirm-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-confirm-yes {
+      background: var(--accent-rose);
+      color: #ffffff;
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .btn-confirm-no {
+      background: #ffffff;
+      color: var(--ink-primary);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    /* Symbol Legend */
+    .symbol-legend {
+      display: none;
+      background: #ffffff;
+      border: 1.5px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin-bottom: 12px;
+    }
+
+    .symbol-legend.open {
+      display: block;
+    }
+
+    .legend-title {
+      margin: 0 0 8px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+    }
+
+    .legend-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 8px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--ink-primary);
+    }
+
+    .symbol-key {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.82rem;
+      flex-shrink: 0;
+    }
+
+    .sym-neg { background: var(--accent-rose-bg); color: var(--accent-rose); border: 1px solid var(--accent-rose-border); }
+    .sym-pos { background: var(--accent-emerald-bg); color: var(--accent-emerald); border: 1px solid var(--accent-emerald-border); }
+    .sym-ant { background: #fef3c7; color: #b45309; border: 1px solid #fde68a; }
+    .sym-diff { background: var(--accent-indigo-bg); color: var(--accent-indigo); border: 1px solid var(--accent-indigo-border); }
+    .sym-neu { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+
+    /* Vocabulary List Selector */
+    .list-selector-section {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin-bottom: 12px;
+    }
+
+    .list-selector-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 9px;
+    }
+
+    .list-selector-label {
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+    }
+
+    .multiselect-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .multiselect-toggle input[type="checkbox"] {
+      accent-color: var(--accent-indigo);
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+
+    .list-pills-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .list-pill {
+      padding: 8px 13px;
+      min-height: 38px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-paper);
+      border: 1.5px solid var(--border-subtle);
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .list-pill:hover {
+      border-color: var(--accent-indigo);
+      color: var(--ink-primary);
+    }
+
+    .list-pill.active {
+      background: var(--accent-indigo);
+      border-color: var(--accent-indigo);
+      color: #ffffff;
+      box-shadow: 0 3px 10px -2px rgba(54, 82, 217, 0.35);
+    }
+
+    .list-pill-add {
+      background: var(--accent-indigo-bg);
+      border: 1.5px dashed var(--accent-indigo);
+      color: var(--accent-indigo);
+    }
+
+    .list-pill-add:hover {
+      background: var(--accent-indigo);
+      color: #ffffff;
+      border-style: solid;
+    }
+
+    .list-pill-sub {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: var(--radius-pill);
+      background: rgba(100, 116, 139, 0.14);
+      color: inherit;
+    }
+
+    .list-pill.active .list-pill-sub {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .list-pill-del {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      margin-left: 2px;
+      border-radius: var(--radius-pill);
+      font-size: 0.9rem;
+      font-weight: 800;
+      line-height: 1;
+      color: var(--ink-muted);
+      background: transparent;
+      border: none;
+      padding: 0;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+
+    .list-pill-del:hover {
+      background: var(--accent-rose-bg);
+      color: var(--accent-rose);
+    }
+
+    .list-pill.active .list-pill-del {
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .list-pill.active .list-pill-del:hover {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+
+    .list-delete-confirm-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+      padding: 9px 12px;
+      background: var(--accent-rose-bg);
+      border: 1.5px solid var(--accent-rose-border);
+      color: var(--accent-rose);
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .list-delete-confirm-bar.open {
+      display: flex;
+    }
+
+    /* Secondary Sub-Filter Pills */
+    .filter-pills-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .filter-pill {
+      padding: 6px 12px;
+      min-height: 34px;
+      border-radius: var(--radius-pill);
+      background: #ffffff;
+      border: 1px solid var(--border-subtle);
+      font-size: 0.79rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .filter-pill:hover {
+      border-color: var(--border-strong);
+      color: var(--ink-primary);
+    }
+
+    .filter-pill.active {
+      background: var(--ink-primary);
+      border-color: var(--ink-primary);
+      color: #ffffff;
+    }
+
+    /* Mode Tabs Navigation */
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 720px) {
+      .mode-tabs {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .mode-tab {
+      background: var(--bg-paper);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 11px 12px;
+      min-height: 46px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .mode-tab:hover {
+      border-color: var(--accent-indigo-border);
+      color: var(--ink-primary);
+    }
+
+    .mode-tab.active {
+      background: var(--accent-indigo);
+      border-color: var(--accent-indigo);
+      color: #ffffff;
+      box-shadow: 0 6px 16px -4px rgba(54, 82, 217, 0.35);
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      font-size: 0.73rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .badge-list {
+      background: var(--accent-indigo-bg);
+      color: var(--accent-indigo);
+      border: 1px solid var(--accent-indigo-border);
+    }
+
+    .badge-custom {
+      background: #f3e8ff;
+      color: #7e22ce;
+      border: 1px solid #d8b4fe;
+    }
+
+    .badge-imp {
+      background: #fef3c7;
+      color: #b45309;
+      border: 1px solid #fde68a;
+    }
+
+    .badge-new {
+      background: #e0f2fe;
+      color: #0369a1;
+      border: 1px solid #bae6fd;
+    }
+
+    .badge-neg {
+      background: var(--accent-rose-bg);
+      color: var(--accent-rose);
+      border: 1px solid var(--accent-rose-border);
+    }
+
+    .badge-pos {
+      background: var(--accent-emerald-bg);
+      color: var(--accent-emerald);
+      border: 1px solid var(--accent-emerald-border);
+    }
+
+    .badge-mastered {
+      background: var(--accent-emerald-bg);
+      color: var(--accent-emerald);
+      border: 1px solid var(--accent-emerald-border);
+    }
+
+    .badge-learning {
+      background: var(--accent-amber-bg);
+      color: var(--accent-amber);
+      border: 1px solid var(--accent-amber-border);
+    }
+
+    /* Flashcards Mode */
+    .fc-stage {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .fc-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .fc-counter {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--ink-secondary);
+    }
+
+    .fc-deck-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .fc-progress-bar {
+      width: 100%;
+      height: 6px;
+      background: #e2e8f0;
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .fc-progress-fill {
+      height: 100%;
+      background: var(--accent-indigo);
+      border-radius: var(--radius-pill);
+      transition: width 0.25s ease;
+    }
+
+    .flashcard-scene {
+      perspective: 1200px;
+      margin-bottom: 16px;
+    }
+
+    .flashcard {
+      position: relative;
+      width: 100%;
+      min-height: 330px;
+      transform-style: preserve-3d;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+
+    .flashcard.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      background-color: var(--bg-paper);
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 31px,
+        rgba(203, 213, 225, 0.5) 32px
+      );
+      border: 1.5px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      padding: 20px 22px 20px 38px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card-face::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 24px;
+      width: 2px;
+      background: var(--margin-red);
+      pointer-events: none;
+    }
+
+    .card-face-back {
+      transform: rotateY(180deg);
+      background-color: #ffffff;
+    }
+
+    .card-top-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .card-meta-left, .card-meta-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .card-center-word {
+      text-align: center;
+      padding: 18px 8px;
+    }
+
+    .word-prompt {
+      margin: 0;
+      font-size: clamp(1.85rem, 4.5vw, 2.75rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink-primary);
+      word-break: break-word;
+    }
+
+    .clue-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .clue-pill {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px dashed var(--border-strong);
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+    }
+
+    .flip-hint {
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .back-word-header {
+      font-family: var(--font-hand);
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--accent-indigo);
+    }
+
+    .back-main-content {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 10px 0;
+    }
+
+    .category-box {
+      background: var(--bg-paper-tinted);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+
+    .category-box-label {
+      margin: 0 0 4px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+    }
+
+    .category-box-value {
+      margin: 0;
+      font-size: clamp(1.2rem, 2.8vw, 1.55rem);
+      font-weight: 800;
+      color: var(--ink-primary);
+    }
+
+    .extra-info-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .chip-related {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--accent-indigo-bg);
+      color: var(--accent-indigo);
+      border: 1px solid var(--accent-indigo-border);
+      border-radius: var(--radius-sm);
+      padding: 5px 10px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .chip-antonym {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--accent-rose-bg);
+      color: var(--accent-rose);
+      border: 1px solid var(--accent-rose-border);
+      border-radius: var(--radius-sm);
+      padding: 5px 10px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .x-mark {
+      font-family: var(--font-mono);
+      font-weight: 800;
+    }
+
+    /* Flashcard Controls */
+    .fc-controls {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr 1.2fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 640px) {
+      .fc-controls {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .btn-nav {
+      background: #ffffff;
+      border: 1.5px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      min-height: 46px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .btn-nav:hover:not(:disabled) {
+      border-color: var(--accent-indigo);
+      color: var(--accent-indigo);
+    }
+
+    .btn-nav:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-rate-learning {
+      background: var(--accent-amber-bg);
+      border: 1.5px solid var(--accent-amber-border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      min-height: 46px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--accent-amber);
+    }
+
+    .btn-rate-learning:hover {
+      background: #fef3c7;
+    }
+
+    .btn-rate-mastered {
+      background: var(--accent-emerald);
+      border: 1.5px solid var(--accent-emerald);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      min-height: 46px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .btn-rate-mastered:hover {
+      background: #047857;
+    }
+
+    .kbd-hints {
+      margin-top: 12px;
+      text-align: center;
+      font-size: 0.77rem;
+      color: var(--ink-muted);
+    }
+
+    kbd {
+      background: #ffffff;
+      border: 1px solid var(--border-subtle);
+      border-radius: 4px;
+      padding: 1px 6px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+    }
+
+    /* Quiz Modes */
+    .quiz-container {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .quiz-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .quiz-stats {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.86rem;
+      color: var(--ink-secondary);
+    }
+
+    .score-pill {
+      background: var(--accent-indigo-bg);
+      color: var(--accent-indigo);
+      border: 1px solid var(--accent-indigo-border);
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      font-weight: 700;
+    }
+
+    .streak-pill {
+      background: var(--accent-emerald-bg);
+      color: var(--accent-emerald);
+      border: 1px solid var(--accent-emerald-border);
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      font-weight: 700;
+    }
+
+    .direction-toggle {
+      display: inline-flex;
+      background: #ffffff;
+      border: 1.5px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+
+    .dir-btn {
+      background: transparent;
+      border: none;
+      padding: 7px 11px;
+      min-height: 34px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink-secondary);
+    }
+
+    .dir-btn.active {
+      background: var(--accent-indigo);
+      color: #ffffff;
+    }
+
+    .quiz-card {
+      position: relative;
+      background-color: var(--bg-paper);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      padding: 22px 22px 22px 36px;
+    }
+
+    .quiz-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 22px;
+      width: 2px;
+      background: var(--margin-red);
+      pointer-events: none;
+    }
+
+    .quiz-prompt-label {
+      margin: 12px 0 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .quiz-prompt-main {
+      margin: 0 0 18px;
+      font-size: clamp(1.45rem, 3.5vw, 2.05rem);
+      font-weight: 800;
+      color: var(--ink-primary);
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 600px) {
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .option-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+      background: #ffffff;
+      border: 1.5px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      min-height: 50px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--accent-indigo);
+      background: var(--accent-indigo-bg);
+    }
+
+    .option-btn.correct {
+      background: var(--accent-emerald-bg);
+      border-color: var(--accent-emerald);
+      color: #065f46;
+    }
+
+    .option-btn.wrong {
+      background: var(--accent-rose-bg);
+      border-color: var(--accent-rose);
+      color: #991b1b;
+    }
+
+    .option-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      background: #f1f5f9;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .quiz-feedback-panel {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1.5px dashed var(--border-strong);
+    }
+
+    .feedback-banner {
+      font-size: 0.92rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .feedback-banner.is-right { color: var(--accent-emerald); }
+    .feedback-banner.is-wrong { color: var(--accent-rose); }
+
+    .feedback-details {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.86rem;
+      color: var(--ink-secondary);
+      margin-bottom: 12px;
+    }
+
+    .btn-next-question, .btn-primary-action {
+      background: var(--accent-indigo);
+      color: #ffffff;
+      border: none;
+      border-radius: var(--radius-md);
+      padding: 11px 18px;
+      min-height: 44px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .btn-next-question:hover, .btn-primary-action:hover {
+      background: var(--accent-indigo-hover);
+    }
+
+    /* Summary & Empty State Cards */
+    .empty-state-card, .summary-card {
+      background: var(--bg-paper);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      padding: 28px 22px;
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .summary-card h2, .empty-state-card h2 {
+      margin: 0 0 8px;
+      font-size: 1.45rem;
+      font-weight: 800;
+    }
+
+    .summary-subtitle {
+      margin: 0 0 18px;
+      color: var(--ink-secondary);
+      font-size: 0.92rem;
+    }
+
+    .summary-metrics {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .metric-box {
+      background: #ffffff;
+      border: 1.5px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px 18px;
+      min-width: 120px;
+    }
+
+    .metric-val {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--accent-indigo);
+    }
+
+    .metric-lbl {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+    }
+
+    .summary-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    /* Full Word Table Mode */
+    .table-wrapper-card {
+      background: var(--bg-paper);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      padding: 18px;
+    }
+
+    .table-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      align-items: center;
+    }
+
+    .search-input, .category-select, .form-input, .form-select, .form-textarea {
+      background: #ffffff;
+      border: 1.5px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+      min-height: 40px;
+      font-size: 0.86rem;
+      color: var(--ink-primary);
+    }
+
+    .form-input, .form-select, .form-textarea {
+      width: 100%;
+    }
+
+    .form-textarea {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      line-height: 1.5;
+      resize: vertical;
+      min-height: 165px;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .category-select {
+      max-width: 280px;
+    }
+
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      background: #ffffff;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.85rem;
+    }
+
+    th {
+      background: var(--bg-paper-tinted);
+      color: var(--ink-secondary);
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 11px 12px;
+      border-bottom: 1.5px solid var(--border-subtle);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #e2e8f0;
+      vertical-align: middle;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover td {
+      background: #f8fafc;
+    }
+
+    .table-word-cell {
+      font-weight: 800;
+      color: var(--ink-primary);
+    }
+
+    .status-toggle-btn {
+      border-radius: var(--radius-pill);
+      padding: 4px 10px;
+      min-height: 30px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      border: 1px solid var(--border-subtle);
+      background: #f8fafc;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+    }
+
+    .status-toggle-btn.is-mastered {
+      background: var(--accent-emerald-bg);
+      border-color: var(--accent-emerald-border);
+      color: var(--accent-emerald);
+    }
+
+    .status-toggle-btn.is-practice {
+      background: var(--accent-amber-bg);
+      border-color: var(--accent-amber-border);
+      color: var(--accent-amber);
+    }
+
+    .btn-del-word {
+      background: transparent;
+      border: 1px solid var(--accent-rose-border);
+      color: var(--accent-rose);
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      margin-left: 6px;
+    }
+
+    .btn-del-word:hover {
+      background: var(--accent-rose-bg);
+    }
+
+    /* ==========================================================================
+       MANAGE LISTS MODAL (NOTEBOOK STYLED)
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-notebook {
+      position: relative;
+      width: 100%;
+      max-width: 820px;
+      max-height: 90vh;
+      background-color: var(--bg-paper);
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 31px,
+        rgba(203, 213, 225, 0.35) 32px
+      );
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 24px 48px -12px rgba(15, 23, 42, 0.32);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-notebook::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 18px;
+      width: 2px;
+      background: var(--margin-red);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .modal-header {
+      padding: 16px 20px 14px 32px;
+      background: rgba(252, 250, 245, 0.96);
+      border-bottom: 1.5px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 1.2rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-modal-close {
+      background: #ffffff;
+      border: 1.5px solid var(--border-subtle);
+      color: var(--ink-secondary);
+      border-radius: var(--radius-sm);
+      width: 34px;
+      height: 34px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-modal-close:hover {
+      border-color: var(--accent-rose);
+      color: var(--accent-rose);
+    }
+
+    .modal-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      padding: 12px 20px 10px 32px;
+      background: rgba(247, 243, 232, 0.9);
+      border-bottom: 1px solid var(--border-subtle);
+      position: relative;
+      z-index: 2;
+    }
+
+    @media (max-width: 600px) {
+      .modal-tabs {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .modal-tab-btn {
+      background: #ffffff;
+      border: 1.5px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 9px 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink-secondary);
+    }
+
+    .modal-tab-btn.active {
+      background: var(--accent-indigo);
+      border-color: var(--accent-indigo);
+      color: #ffffff;
+    }
+
+    .modal-body {
+      padding: 18px 20px 22px 32px;
+      overflow-y: auto;
+      flex: 1;
+      position: relative;
+      z-index: 2;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 600px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-secondary);
+      margin-bottom: 5px;
+    }
+
+    .syntax-box {
+      background: #ffffff;
+      border: 1.5px dashed var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 0.78rem;
+      color: var(--ink-secondary);
+      margin-bottom: 10px;
+      line-height: 1.55;
+    }
+
+    .syntax-box code {
+      font-family: var(--font-mono);
+      background: #f1f5f9;
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: var(--ink-primary);
+      font-size: 0.75rem;
+    }
+
+    .preview-panel {
+      background: #ffffff;
+      border: 1.5px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin-top: 12px;
+      margin-bottom: 14px;
+    }
+
+    .preview-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--ink-secondary);
+      text-transform: uppercase;
+    }
+
+    .preview-cluster-item {
+      border-left: 3px solid var(--accent-indigo);
+      background: var(--bg-paper-tinted);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      padding: 8px 10px;
+      margin-bottom: 8px;
+      font-size: 0.82rem;
+    }
+
+    .preview-cluster-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .builder-cluster-card {
+      background: #ffffff;
+      border: 1.5px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .builder-cluster-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed var(--border-subtle);
+    }
+
+    .manage-list-card {
+      background: #ffffff;
+      border: 1.5px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .manage-list-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .manage-list-info {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .manage-list-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .inline-confirm-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--accent-rose-bg);
+      border: 1px solid var(--accent-rose-border);
+      color: var(--accent-rose);
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .backup-section {
+      background: var(--bg-paper-tinted);
+      border: 1.5px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-top: 16px;
+    }
+
+    /* Toast Notification */
+    .toast-msg {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--ink-primary);
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      font-size: 0.84rem;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 1200;
+    }
+
+    .toast-msg.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Ruled Notebook Header -->
+    <header class="notebook-header">
+      <div class="header-top-row">
+        <div class="title-group">
+          <h1>
+            <span class="hand-accent">Vocab Notebook</span>
+            <span>Cluster Flashcard Test</span>
+          </h1>
+          <p class="subtitle" id="headerSubtitle">Vocab Lists 1–4 &middot; Cluster Definitions, Context Cues, Bonus Words &amp; Antonyms</p>
+        </div>
+
+        <div class="header-utility-btns">
+          <button type="button" class="btn-accent" id="btnOpenManageModal">
+            <span>+ Add / Manage Lists</span>
+          </button>
+          <button type="button" class="btn-ghost" id="btnToggleLegend" aria-expanded="false">
+            <span>Symbol Key</span>
+          </button>
+          <button type="button" class="btn-ghost" id="btnOpenReset">
+            <span>Reset Progress</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mastery Progress Strip -->
+      <div class="mastery-strip">
+        <span class="mastery-label" id="masteryText"><strong>0 / 0</strong> Mastered (0%)</span>
+        <div class="progress-track">
+          <div class="progress-fill" id="masteryProgressFill" style="width: 0%;"></div>
+        </div>
+        <span class="mini-stat practice" id="practiceCountBadge">Needs Practice: 0</span>
+      </div>
+
+      <!-- Inline Reset Confirmation -->
+      <div class="reset-confirm-bar" id="resetConfirmBar" role="alert">
+        <span>Reset all Mastered &amp; Needs Practice progress back to zero?</span>
+        <div class="reset-confirm-actions">
+          <button type="button" class="btn-confirm-yes" id="btnResetYes">Yes, Reset All</button>
+          <button type="button" class="btn-confirm-no" id="btnResetNo">Cancel</button>
+        </div>
+      </div>
+
+      <!-- Toggleable Notebook Symbol Legend -->
+      <div class="symbol-legend" id="symbolLegend">
+        <p class="legend-title">Notebook Margin &amp; Annotation Key</p>
+        <div class="legend-grid">
+          <div class="legend-item"><span class="symbol-key sym-neg">-</span> Negative context usage</div>
+          <div class="legend-item"><span class="symbol-key sym-pos">+</span> Positive context usage</div>
+          <div class="legend-item"><span class="symbol-key sym-ant">X</span> Antonym</div>
+          <div class="legend-item"><span class="symbol-key sym-diff">*</span> Slightly diff. meaning vs cluster words</div>
+          <div class="legend-item"><span class="symbol-key sym-neu">#</span> Neither synonym nor antonym</div>
+        </div>
+      </div>
+
+      <!-- Vocabulary List Selector -->
+      <div class="list-selector-section">
+        <div class="list-selector-header">
+          <span class="list-selector-label">Select Vocabulary List(s) to Test</span>
+          <label class="multiselect-toggle" for="chkMultiSelectLists">
+            <input type="checkbox" id="chkMultiSelectLists" />
+            <span>Multi-select (combine lists)</span>
+          </label>
+        </div>
+        <div class="list-pills-row" id="listSelectorRow" role="group" aria-label="Vocabulary Lists"></div>
+        <div class="list-delete-confirm-bar" id="listDeleteConfirmBar" role="alert"></div>
+      </div>
+
+      <!-- Secondary Filter Pills -->
+      <div class="filter-pills-row" id="deckFilterRow" role="group" aria-label="Deck Filters"></div>
+    </header>
+
+    <!-- 4 Study Modes Navigation -->
+    <nav class="mode-tabs" aria-label="Study Modes">
+      <button type="button" class="mode-tab active" data-mode="flashcards">Flashcards</button>
+      <button type="button" class="mode-tab" data-mode="categoryQuiz">Category Quiz</button>
+      <button type="button" class="mode-tab" data-mode="bonusDrill">Bonus &amp; Antonym Drill</button>
+      <button type="button" class="mode-tab" data-mode="wordTable">Full Word Table</button>
+    </nav>
+
+    <!-- Main Interactive Stage -->
+    <main id="mainStage"></main>
+  </div>
+
+  <!-- Add & Manage Lists Modal -->
+  <div class="modal-backdrop" id="manageListsModal" role="dialog" aria-modal="true" aria-labelledby="manageModalTitle">
+    <div class="modal-notebook">
+      <div class="modal-header">
+        <h2 class="modal-title" id="manageModalTitle">
+          <span class="hand-accent" style="font-size:1.35em;">Notebook Manager</span>
+          <span>Add &amp; Manage Lists</span>
+        </h2>
+        <button type="button" class="btn-modal-close" id="btnCloseManageModal" aria-label="Close modal">&times;</button>
+      </div>
+
+      <div class="modal-tabs" role="tablist">
+        <button type="button" class="modal-tab-btn active" data-modal-tab="quickPaste" role="tab">1. Quick Paste</button>
+        <button type="button" class="modal-tab-btn" data-modal-tab="visualBuilder" role="tab">2. Visual Form Builder</button>
+        <button type="button" class="modal-tab-btn" data-modal-tab="manageExport" role="tab">3. Manage / Import / Export</button>
+      </div>
+
+      <div class="modal-body" id="modalBodyStage"></div>
+    </div>
+  </div>
+
+  <div class="toast-msg" id="toastMsg" role="status" aria-live="polite"></div>
+
+  <script>
+    "use strict";
+
+    /* ==========================================================================
+       1. COMPLETE BUILT-IN VOCABULARY DATASET (LISTS 1, 2, 3, AND 4)
+       ========================================================================== */
+    const BUILTIN_LIST_NAMES = ["List 1", "List 2", "List 3", "List 4"];
+
+    const LIST_1_AND_2_RAW = [
+      // --- VOCAB LIST 1 (33 words) ---
+      { id: 1, list: "List 1", word: "Augur / Augury", category: "Prediction" },
+      { id: 2, list: "List 1", word: "Prognosis", category: "Prediction" },
+      { id: 3, list: "List 1", word: "Portend", category: "Sign / Warning", context: "-" },
+      { id: 4, list: "List 1", word: "Portent", category: "Sign / Warning", context: "-" },
+      { id: 5, list: "List 1", word: "Glower", category: "Very Angry" },
+      { id: 6, list: "List 1", word: "Irate", category: "Very Angry" },
+      { id: 7, list: "List 1", word: "Ire", category: "Very Angry" },
+      { id: 8, list: "List 1", word: "Adroit", category: "Skillful", antonyms: ["maladroit"] },
+      { id: 9, list: "List 1", word: "Consummate", category: "Skillful", antonyms: ["Inept"] },
+      { id: 10, list: "List 1", word: "Dextrous / Dextreous", category: "Skillful" },
+      { id: 11, list: "List 1", word: "Limber", category: "Flexible", tag: "IMP" },
+      { id: 12, list: "List 1", word: "Lithe", category: "Flexible" },
+      { id: 13, list: "List 1", word: "Circuitous", category: "Having twists and turns" },
+      { id: 14, list: "List 1", word: "Sinuous", category: "Having twists and turns", tag: "new" },
+      { id: 15, list: "List 1", word: "Tortuous", category: "Having twists and turns" },
+      {
+        id: 16,
+        list: "List 1",
+        word: "Proclivity",
+        category: "Inclination",
+        related: ["Predilection", "Penchant", "Predisposition", "DISPOSED"]
+      },
+      {
+        id: 17,
+        list: "List 1",
+        word: "Grisly",
+        category: "Horrifying / Shocking",
+        related: ["morbid", "ghastly"]
+      },
+      { id: 18, list: "List 1", word: "Egregious", category: "Horrifying / Shocking" },
+      { id: 19, list: "List 1", word: "Comely", category: "Attractive" },
+      { id: 20, list: "List 1", word: "Nexus", category: "Connected", antonyms: ["separate"] },
+      { id: 21, list: "List 1", word: "Precocious", category: "Very Talented [Child]" },
+      { id: 22, list: "List 1", word: "Blather", category: "Foolish Talk" },
+      { id: 23, list: "List 1", word: "Drawl", category: "Foolish Talk" },
+      { id: 24, list: "List 1", word: "Drivel", category: "Foolish Talk" },
+      { id: 25, list: "List 1", word: "Prate", category: "Foolish Talk" },
+      { id: 26, list: "List 1", word: "Prattle", category: "Foolish Talk" },
+      { id: 27, list: "List 1", word: "Jabber", category: "Foolish Talk" },
+      { id: 28, list: "List 1", word: "Parry", category: "Avoid" },
+      { id: 29, list: "List 1", word: "Feckless", category: "Awkward / Clumsy" },
+      { id: 30, list: "List 1", word: "Sanguine", category: "Optimistic", related: ["Buoyant"] },
+      {
+        id: 31,
+        list: "List 1",
+        word: "Dilatory",
+        category: "Waste Time",
+        related: ["Dilly Dally", "Dawdle"]
+      },
+      { id: 32, list: "List 1", word: "Malinger", category: "Waste Time" },
+      {
+        id: 33,
+        list: "List 1",
+        word: "Pedantic",
+        category: "To do w/ teaching / Too worried about rules & details"
+      },
+
+      // --- VOCAB LIST 2 (46 words) ---
+      { id: 34, list: "List 2", word: "Antipathy", category: "Hate" },
+      { id: 35, list: "List 2", word: "Odious", category: "Hate" },
+      { id: 36, list: "List 2", word: "Repugnant", category: "Hate" },
+      {
+        id: 37,
+        list: "List 2",
+        word: "Antediluvian",
+        category: "Outdated / old fashioned",
+        related: ["Archaic"]
+      },
+      { id: 38, list: "List 2", word: "Outmoded", category: "Outdated / old fashioned" },
+      {
+        id: 39,
+        list: "List 2",
+        word: "Anachronism",
+        category: "Time Related / old fashioned (not belonging to current time period)"
+      },
+      { id: 40, list: "List 2", word: "Chary", category: "Cautious / careful" },
+      { id: 41, list: "List 2", word: "Circumspect", category: "Cautious / careful" },
+      { id: 42, list: "List 2", word: "Heedful", category: "Cautious / careful" },
+      { id: 43, list: "List 2", word: "Leery", category: "Cautious / careful", antonyms: ["Risky"] },
+      { id: 44, list: "List 2", word: "Wary", category: "Cautious / careful" },
+      { id: 45, list: "List 2", word: "Foolhardy", category: "Risky" },
+      { id: 46, list: "List 2", word: "Censure", category: "Minor scolding / warning" },
+      { id: 47, list: "List 2", word: "Reprove", category: "Minor scolding / warning" },
+      { id: 48, list: "List 2", word: "Castigate", category: "Disapprove / Scold" },
+      { id: 49, list: "List 2", word: "Diatribe", category: "Disapprove / Scold" },
+      { id: 50, list: "List 2", word: "Epithet", category: "Disapprove / Scold" },
+      { id: 51, list: "List 2", word: "Excoriate", category: "Disapprove / Scold", related: ["Lambaste"] },
+      { id: 52, list: "List 2", word: "Fulminate", category: "Disapprove / Scold" },
+      { id: 53, list: "List 2", word: "Revile", category: "Disapprove / Scold" },
+      { id: 54, list: "List 2", word: "Tirade", category: "Disapprove / Scold" },
+      { id: 55, list: "List 2", word: "Upbraid", category: "Disapprove / Scold" },
+      { id: 56, list: "List 2", word: "Vituperative", category: "Disapprove / Scold" },
+      {
+        id: 57,
+        list: "List 2",
+        word: "Capitulate",
+        category: "Surrender",
+        antonyms: ["To defeat -> Pulverize, Vanquish"]
+      },
+      { id: 58, list: "List 2", word: "Iconoclast", category: "Rebellious / unconventional" },
+      { id: 59, list: "List 2", word: "Insurgent", category: "Rebellious / unconventional" },
+      { id: 60, list: "List 2", word: "Insurrection", category: "Rebellious / unconventional" },
+      { id: 61, list: "List 2", word: "Maverick", category: "Rebellious / unconventional" },
+      { id: 62, list: "List 2", word: "Captious", category: "Complain (low degree)" },
+      { id: 63, list: "List 2", word: "Carping", category: "Complain (low degree)" },
+      { id: 64, list: "List 2", word: "Grouse", category: "Complain (low degree)" },
+      { id: 65, list: "List 2", word: "Querulous", category: "Complain (low degree)" },
+      { id: 66, list: "List 2", word: "Precarious", category: "Danger" },
+      { id: 67, list: "List 2", word: "Snare", category: "Danger" },
+      { id: 68, list: "List 2", word: "Rancor", category: "Bitter feelings / Ill will" },
+      { id: 69, list: "List 2", word: "Malevolence", category: "Bitter feelings" },
+      { id: 70, list: "List 2", word: "Virulent", category: "Bitter feelings" },
+      { id: 71, list: "List 2", word: "Beset", category: "Beleaguered, Troubled, Plagued" },
+      { id: 72, list: "List 2", word: "Abase", category: "Disrespect / mock" },
+      { id: 73, list: "List 2", word: "Snicker", category: "Disrespect / mock" },
+      { id: 74, list: "List 2", word: "Snide", category: "Disrespect / mock" },
+      { id: 75, list: "List 2", word: "Sneer", category: "Disrespect / mock" },
+      { id: 76, list: "List 2", word: "Spurn", category: "Disrespect / mock" },
+      { id: 77, list: "List 2", word: "Approbation", category: "Praise" },
+      { id: 78, list: "List 2", word: "Lionize", category: "Praise" },
+      { id: 79, list: "List 2", word: "Plaudit", category: "Praise" }
+    ];
+
+    const LIST_3_CLUSTERS = [
+      { category: "EQUALITY", antonyms: ["Disparate"], words: ["Commensurate", "Parity", "Peers"] },
+      {
+        category: "AGREEMENT / HARMONY",
+        antonyms: ["Discord", "Dissonance", "Faction", "Incompatible"],
+        words: ["Accord", "Concord", "Conformity", "Congruous", "Consonance", "Harmonious"]
+      },
+      { category: "SPLIT / GAP", words: ["Chasm", "Dichotomy", "Gulf", "Rift", "Schism"] },
+      {
+        category: "AGGRESSIVE / ARGUMENTATIVE",
+        words: [
+          "Bellicose", "Belligerent", "Contentious", "Disputatious", "Fractious",
+          "Hostility", "Litigious", "Polemical", "Pugnacious", "Truculent"
+        ]
+      },
+      {
+        category: "ARGUE / FIGHT",
+        antonyms: ["Truce"],
+        words: [
+          "Altercation", "Bicker", "Brawl", "Combat", "Contend", "Quibble",
+          "Row", "Scuffle", "Squabble", "Tiff", "Tussle"
+        ]
+      },
+      {
+        category: "SURPRISE / CONFUSE",
+        words: [
+          "Astound", "Baffle", "Befuddle", "Bemuse", "Bewilder", "Confound",
+          "Flabbergasted", "Foxed", "Nonplussed", "Obfuscate", "Perplex", "Stupefy"
+        ]
+      },
+      { category: "EXCESSIVE FLATTERY (-)", context: "-", words: ["Fawn", "Fulsome", "Obsequious", "Sycophant"] },
+      { category: "PRAISE (+)", context: "+", words: ["Blandishment", "Adulation"] },
+      { category: "INSULTING WORDS", words: ["Deprecatory", "Derogatory", "Pejorative"] },
+      {
+        category: "CALM",
+        words: [
+          "Aplomb", "Composure", "Equanimity", "Impassive", "Imperturbable", "Nonchalant",
+          "Phlegmatic", "Placid", "Serene", "Staid", "Stolid", "Tranquil"
+        ]
+      },
+      { category: "INDIFFERENT", words: ["Apathy", "Stoic"] },
+      { category: "MAKE HOSTILE", words: ["Alienate", "Antagonize", "Estrange"] },
+      { category: "INCLUDE EVERYTHING", words: ["Comprehensive", "Encompass", "Expansive", "Pervasive"] },
+      { category: "PRESENT EVERYWHERE", words: ["Ubiquitous", "Omnipresent"] },
+      { category: "NARROW MINDED / REGIONAL", words: ["Insular", "Myopic", "Parochial", "Provincial"] },
+      { category: "BIASED", antonyms: ["Disinterested"], words: ["Bigot", "Discriminatory", "Partisan", "Prejudiced"] },
+      { category: "IMPARTIAL", words: ["Dispassionate", "Egalitarian", "Equitable", "Evenhanded", "Objectivity"] },
+      {
+        category: "NOT SERIOUS / DISRESPECT (-)",
+        context: "-",
+        antonyms: ["Grave / Gravity"],
+        words: ["Flippant", "Frivolous / Frivolity", "Insouciant", "Levity"]
+      },
+      {
+        category: "DISTURBED / AGITATED",
+        words: [
+          "Consternation", "Disconcert", "Dismay", "Distraught", "Faze", "Fluster",
+          "Foment", "Frenetic", "Hysterical", "Implacable", "Overwrought", "Perturb"
+        ]
+      },
+      { category: "OVERLY OBEDIENT (-)", context: "-", words: ["Grovel", "Servile", "Slavish", "Subservient", "Supplicant"] },
+      { category: "SUPPRESS / END", words: ["Quash", "Quell", "Repress", "Scotch", "Subdue", "Suppress"] },
+      {
+        category: "DOMINATING (-)",
+        context: "-",
+        words: [
+          "Absolute", "Authoritative", "Autocrat", "Despot", "Dogmatic",
+          "Hegemony", "Imperious", "Martinet", "Totalitarian", "Tyrant"
+        ]
+      }
+    ];
+
+    const LIST_4_CLUSTERS = [
+      { category: "SHORT LIVED", words: ["Ephemeral", "Evanescent", "Fleeting", "Transient", "Transitory"] },
+      {
+        category: "NEVER ENDING / NON STOP",
+        words: ["Chronic", "Incessant", "Inexorable", "Interminable", "Perennial", "Relentless"]
+      },
+      { category: "END / STOP", antonyms: ["Onset"], words: ["Terminate", "Culminate", "Cease"] },
+      { category: "IRREGULAR / PERIODICALLY", words: ["Fitfully", "Intermittent", "Occasional", "Spasmodic", "Sporadic"] },
+      {
+        category: "CALM DOWN (+)",
+        context: "+",
+        antonyms: ["Exacerbate"],
+        words: [
+          "Allay", "Alleviate", "Ameliorate", "Appease", "Assuage", "Conciliate",
+          "Extenuating", "Mitigate", "Mollify", "Pacify", "Placate", "Propitiate", "Solace", "Temper"
+        ]
+      },
+      {
+        category: "LACKING ENERGY / LAZY (-)",
+        context: "-",
+        words: [
+          "Indolent", "Lackadaisical", "Lackluster", "Languid", "Lassitude",
+          "Lethargic", "Listless", "Sloth", "Sluggish", "Torpor / Torpid"
+        ]
+      },
+      {
+        category: "HARD WORKING (+)",
+        context: "+",
+        words: ["Assiduous", "Diligent", "Industrious", "Painstaking", "Sedulous", "Toil"]
+      },
+      {
+        category: "HAPPY / JOYOUS",
+        words: [
+          "Beam", "Blithe", "Ecstasy", "Elated", "Euphoria", "Exhilaration", "Exultant",
+          "Facetious", "Felicity", "Gaiety", "Jest", "Jocular", "Jocund", "Jollity",
+          "Jovial", "Jubilant", "Rapturous", "Regale", "Uproarious"
+        ]
+      },
+      {
+        category: "UNIMPORTANT / TRIVIAL",
+        words: ["Expendable", "Fringe", "Incidental", "Inconsequential", "Marginalization", "Peripheral"]
+      },
+      {
+        category: "SAD / DEPRESSED",
+        words: [
+          "Anguish", "Bereaved", "Bleak", "Crestfallen", "Dejected", "Desolate", "Despondent",
+          "Forlorn", "Glum", "Lament", "Lugubrious", "Melancholy", "Plaintive", "Woe"
+        ]
+      },
+      {
+        category: "ENTHUSIASTIC / EXCITED",
+        antonyms: ["Dampen", "Tepid"],
+        words: [
+          "Ardor / Ardent", "Avid", "Dynamic", "Ebullient", "Effervescent", "Effusive",
+          "Exuberant", "Fervent / Fervor", "Frisky", "Gushing", "Impassioned", "Vivacious", "Zealous / Zest"
+        ]
+      },
+      { category: "UNUSUAL / EXCEPTION", words: ["Aberration", "Anomaly", "Deviate"] },
+      {
+        category: "ORDINARY (-)",
+        context: "-",
+        words: [
+          "Banal", "Cliché", "Commonplace", "Derivative", "Hackney", "Humdrum", "Mundane",
+          "Pedestrian", "Platitude", "Plebeian", "Quotidian", "Trite", "Unremarkable"
+        ]
+      },
+      {
+        category: "DIFFICULT TO UNDERSTAND (-)",
+        context: "-",
+        antonyms: ["Perspicuous"],
+        words: [
+          "Abstract", "Abstruse", "Arcane", "Esoteric", "Mystical", "Obscure", "Occult", "Recondite",
+          { word: "Profound (+) / Profundity", context: "+", related: ["Profound (+) / Profundity"] }
+        ]
+      },
+      {
+        category: "CRUCIAL / SIGNIFICANT",
+        words: [
+          "Core", "Foremost", "Imperative", "Indispensable", "Mandatory",
+          "Momentous", "Paramount", "Pivotal", "Salient"
+        ]
+      }
+    ];
+
+    function buildClusterEntries(listName, clusters, startId) {
+      let nextId = startId;
+      const entries = [];
+      clusters.forEach((cluster) => {
+        cluster.words.forEach((entry) => {
+          const isObj = typeof entry === "object" && entry !== null;
+          const item = {
+            id: nextId++,
+            list: listName,
+            word: isObj ? entry.word : entry,
+            category: cluster.category
+          };
+          const ctx = isObj && entry.context !== undefined ? entry.context : cluster.context;
+          if (ctx) item.context = ctx;
+          if (cluster.antonyms && cluster.antonyms.length > 0) {
+            item.antonyms = cluster.antonyms.slice();
+          }
+          const rel = isObj && entry.related ? entry.related : cluster.related;
+          if (rel && rel.length > 0) {
+            item.related = rel.slice();
+          }
+          entries.push(item);
+        });
+      });
+      return entries;
+    }
+
+    const BUILTIN_VOCAB_DATA = [
+      ...LIST_1_AND_2_RAW,
+      ...buildClusterEntries("List 3", LIST_3_CLUSTERS, 80),
+      ...buildClusterEntries(
+        "List 4",
+        LIST_4_CLUSTERS,
+        80 + LIST_3_CLUSTERS.reduce((sum, c) => sum + c.words.length, 0)
+      )
+    ];
+
+    /* ==========================================================================
+       2. STORAGE (PROGRESS + CUSTOM LISTS) & DYNAMIC DATA ACCESSORS
+       ========================================================================== */
+    const STORAGE_KEY_PROGRESS = "vocab_cluster_progress_v2";
+    const STORAGE_KEY_CUSTOM = "vocab_cluster_custom_lists_v1";
+    const STORAGE_KEY_CONFIG = "vocab_cluster_list_config_v1";
+
+    function loadProgress() {
+      try {
+        const raw = window.localStorage.getItem(STORAGE_KEY_PROGRESS);
+        if (!raw) return { mastered: new Set(), needsPractice: new Set() };
+        const parsed = JSON.parse(raw);
+        return {
+          mastered: new Set(Array.isArray(parsed.mastered) ? parsed.mastered : []),
+          needsPractice: new Set(Array.isArray(parsed.needsPractice) ? parsed.needsPractice : [])
+        };
+      } catch (err) {
+        return { mastered: new Set(), needsPractice: new Set() };
+      }
+    }
+
+    function saveProgress() {
+      try {
+        window.localStorage.setItem(
+          STORAGE_KEY_PROGRESS,
+          JSON.stringify({
+            mastered: Array.from(state.mastered),
+            needsPractice: Array.from(state.needsPractice)
+          })
+        );
+      } catch (err) {
+        // Storage unavailable
+      }
+      syncToCloud();
+    }
+
+    function loadCustomEntries() {
+      try {
+        const raw = window.localStorage.getItem(STORAGE_KEY_CUSTOM);
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed)) return [];
+        return parsed.filter((item) => item && item.id && item.list && item.word && item.category);
+      } catch (err) {
+        return [];
+      }
+    }
+
+    function loadListConfig() {
+      try {
+        const raw = window.localStorage.getItem(STORAGE_KEY_CONFIG);
+        if (!raw) return { deletedBuiltInLists: [], renamedBuiltInLists: {} };
+        const parsed = JSON.parse(raw);
+        return {
+          deletedBuiltInLists: Array.isArray(parsed.deletedBuiltInLists)
+            ? parsed.deletedBuiltInLists
+            : [],
+          renamedBuiltInLists:
+            parsed.renamedBuiltInLists && typeof parsed.renamedBuiltInLists === "object"
+              ? parsed.renamedBuiltInLists
+              : {}
+        };
+      } catch (err) {
+        return { deletedBuiltInLists: [], renamedBuiltInLists: {} };
+      }
+    }
+
+    let customEntries = loadCustomEntries();
+    let listConfig = loadListConfig();
+    let VOCAB_DATA = [];
+    let ALL_LIST_NAMES = [];
+
+    function getBuiltInDisplayName(origName) {
+      return listConfig.renamedBuiltInLists[origName] || origName;
+    }
+
+    function getOriginalBuiltInName(displayName) {
+      for (let i = 0; i < BUILTIN_LIST_NAMES.length; i++) {
+        const orig = BUILTIN_LIST_NAMES[i];
+        if (getBuiltInDisplayName(orig) === displayName) {
+          return orig;
+        }
+      }
+      return null;
+    }
+
+    function isBuiltInList(displayName) {
+      return getOriginalBuiltInName(displayName) !== null;
+    }
+
+    function saveListConfig() {
+      try {
+        window.localStorage.setItem(STORAGE_KEY_CONFIG, JSON.stringify(listConfig));
+      } catch (err) {
+        // Storage unavailable
+      }
+    }
+
+    function rebuildVocabData() {
+      const deletedSet = new Set(listConfig.deletedBuiltInLists);
+      const activeBuiltInEntries = BUILTIN_VOCAB_DATA.filter(
+        (item) => !deletedSet.has(item.list)
+      ).map((item) => ({
+        ...item,
+        list: getBuiltInDisplayName(item.list)
+      }));
+
+      VOCAB_DATA = [...activeBuiltInEntries, ...customEntries];
+
+      const activeBuiltInNames = BUILTIN_LIST_NAMES.filter((orig) => !deletedSet.has(orig)).map(
+        getBuiltInDisplayName
+      );
+      const customListNames = [];
+      customEntries.forEach((item) => {
+        if (!activeBuiltInNames.includes(item.list) && !customListNames.includes(item.list)) {
+          customListNames.push(item.list);
+        }
+      });
+      ALL_LIST_NAMES = [...activeBuiltInNames, ...customListNames];
+    }
+
+    function saveCustomEntries() {
+      try {
+        window.localStorage.setItem(STORAGE_KEY_CUSTOM, JSON.stringify(customEntries));
+      } catch (err) {
+        showToast("Warning: Could not save to browser storage.");
+      }
+      saveListConfig();
+      rebuildVocabData();
+      // Keep deckOrder synced with all valid IDs
+      const existingIds = new Set(VOCAB_DATA.map((i) => i.id));
+      const keptOrder = state.deckOrder.filter((id) => existingIds.has(id));
+      const keptSet = new Set(keptOrder);
+      VOCAB_DATA.forEach((i) => {
+        if (!keptSet.has(i.id)) keptOrder.push(i.id);
+      });
+      state.deckOrder = keptOrder;
+
+      // Ensure selectedLists still has at least one valid list if any exist
+      const validLists = new Set(ALL_LIST_NAMES);
+      Array.from(state.selectedLists).forEach((l) => {
+        if (!validLists.has(l)) state.selectedLists.delete(l);
+      });
+      if (state.selectedLists.size === 0 && ALL_LIST_NAMES.length > 0) {
+        state.selectedLists = new Set(ALL_LIST_NAMES);
+      }
+      syncToCloud();
+    }
+
+    let cloudSyncTimer = null;
+
+    function syncToCloud() {
+      if (cloudSyncTimer) clearTimeout(cloudSyncTimer);
+      cloudSyncTimer = setTimeout(async () => {
+        try {
+          const res = await fetch("/api/sync", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              progress: {
+                mastered: Array.from(state.mastered),
+                needsPractice: Array.from(state.needsPractice)
+              },
+              customEntries,
+              listConfig
+            })
+          });
+          if (!res.ok) throw new Error("Sync failed: " + res.status);
+        } catch (err) {
+          showToast("Saved locally (cloud sync unavailable).");
+        }
+      }, 400);
+    }
+
+    async function loadFromCloud() {
+      try {
+        const res = await fetch("/api/sync", { cache: "no-store" });
+        if (!res.ok) return;
+        const data = await res.json();
+
+        // First-time setup: push any existing local data to KV
+        if (data.empty) {
+          const hasLocalData =
+            customEntries.length > 0 ||
+            state.mastered.size > 0 ||
+            state.needsPractice.size > 0 ||
+            listConfig.deletedBuiltInLists.length > 0 ||
+            Object.keys(listConfig.renamedBuiltInLists).length > 0;
+          if (hasLocalData) syncToCloud();
+          return;
+        }
+
+        // Apply cloud data to memory and localStorage cache
+        if (Array.isArray(data.customEntries)) {
+          customEntries = data.customEntries.filter(
+            (item) => item && item.id && item.list && item.word && item.category
+          );
+          window.localStorage.setItem(STORAGE_KEY_CUSTOM, JSON.stringify(customEntries));
+        }
+
+        if (data.listConfig) {
+          listConfig = {
+            deletedBuiltInLists: Array.isArray(data.listConfig.deletedBuiltInLists)
+              ? data.listConfig.deletedBuiltInLists
+              : [],
+            renamedBuiltInLists:
+              data.listConfig.renamedBuiltInLists &&
+              typeof data.listConfig.renamedBuiltInLists === "object"
+                ? data.listConfig.renamedBuiltInLists
+                : {}
+          };
+          window.localStorage.setItem(STORAGE_KEY_CONFIG, JSON.stringify(listConfig));
+        }
+
+        if (data.progress) {
+          state.mastered = new Set(
+            Array.isArray(data.progress.mastered) ? data.progress.mastered : []
+          );
+          state.needsPractice = new Set(
+            Array.isArray(data.progress.needsPractice) ? data.progress.needsPractice : []
+          );
+          window.localStorage.setItem(
+            STORAGE_KEY_PROGRESS,
+            JSON.stringify({
+              mastered: Array.from(state.mastered),
+              needsPractice: Array.from(state.needsPractice)
+            })
+          );
+        }
+
+        rebuildVocabData();
+        state.deckOrder = VOCAB_DATA.map((i) => i.id);
+        state.selectedLists = new Set(ALL_LIST_NAMES);
+        resetCurrentModeSession();
+        updateHeaderStats();
+        renderMainStage();
+      } catch (err) {
+        // Offline or running locally without Pages Functions; keep localStorage state
+      }
+    }
+    function deleteListByName(listName) {
+      const removedIds = new Set(
+        VOCAB_DATA.filter((i) => i.list === listName).map((i) => i.id)
+      );
+      const origBuiltIn = getOriginalBuiltInName(listName);
+
+      if (origBuiltIn) {
+        if (!listConfig.deletedBuiltInLists.includes(origBuiltIn)) {
+          listConfig.deletedBuiltInLists.push(origBuiltIn);
+        }
+      }
+      // Also remove any custom entries belonging to this list
+      customEntries = customEntries.filter((e) => e.list !== listName);
+
+      removedIds.forEach((id) => {
+        state.mastered.delete(id);
+        state.needsPractice.delete(id);
+      });
+
+      state.inlineDeleteList = null;
+      state.manageDeleteConfirm = null;
+      saveProgress();
+      saveCustomEntries();
+      resetCurrentModeSession();
+      updateHeaderStats();
+      renderMainStage();
+      showToast('Deleted "' + listName + '" (' + removedIds.size + " words).");
+    }
+
+    function restoreBuiltInList(origName) {
+      listConfig.deletedBuiltInLists = listConfig.deletedBuiltInLists.filter(
+        (n) => n !== origName
+      );
+      saveCustomEntries();
+      const restoredDisplay = getBuiltInDisplayName(origName);
+      state.selectedLists.add(restoredDisplay);
+      resetCurrentModeSession();
+      updateHeaderStats();
+      renderMainStage();
+      showToast('Restored "' + restoredDisplay + '".');
+    }
+
+    function restoreAllBuiltInLists() {
+      const count = listConfig.deletedBuiltInLists.length;
+      if (count === 0) return;
+      listConfig.deletedBuiltInLists = [];
+      saveCustomEntries();
+      state.selectedLists = new Set(ALL_LIST_NAMES);
+      resetCurrentModeSession();
+      updateHeaderStats();
+      renderMainStage();
+      showToast("Restored " + count + " built-in list" + (count !== 1 ? "s" : "") + ".");
+    }
+
+    function getNextCustomId() {
+      let maxId = 10000;
+      VOCAB_DATA.forEach((i) => {
+        if (typeof i.id === "number" && i.id > maxId) maxId = i.id;
+      });
+      return maxId + 1;
+    }
+
+    function getNextSuggestedListName() {
+      let n = 5;
+      while (ALL_LIST_NAMES.includes("List " + n)) {
+        n++;
+      }
+      return "List " + n;
+    }
+
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const temp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = temp;
+      }
+      return copy;
+    }
+
+    let toastTimer = null;
+    function showToast(message) {
+      const el = document.getElementById("toastMsg");
+      if (!el) return;
+      el.textContent = message;
+      el.classList.add("show");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.remove("show");
+      }, 2600);
+    }
+
+    /* ==========================================================================
+       3. APPLICATION STATE
+       ========================================================================== */
+    rebuildVocabData();
+    const initialProgress = loadProgress();
+
+    const state = {
+      mode: "flashcards",
+      selectedLists: new Set(ALL_LIST_NAMES),
+      multiSelectLists: false,
+      filter: "all",
+      selectedCategoryCluster: "ALL",
+      mastered: initialProgress.mastered,
+      needsPractice: initialProgress.needsPractice,
+      deckOrder: VOCAB_DATA.map((item) => item.id),
+
+      // Flashcards
+      fcIndex: 0,
+      fcFlipped: false,
+      fcCompleted: false,
+      fcSessionMissed: new Set(),
+      fcSessionReviewed: new Set(),
+
+      // Category Quiz
+      quizQueue: [],
+      quizIndex: 0,
+      quizScore: 0,
+      quizStreak: 0,
+      quizReverse: false,
+      quizAnswered: false,
+      quizSelectedOption: null,
+      quizCurrentOptions: [],
+      quizMissedIds: new Set(),
+      quizCompleted: false,
+
+      // Bonus & Antonym Drill
+      drillQueue: [],
+      drillIndex: 0,
+      drillScore: 0,
+      drillStreak: 0,
+      drillReverse: false,
+      drillAnswered: false,
+      drillSelectedOption: null,
+      drillCurrentOptions: [],
+      drillMissedIds: new Set(),
+      drillCompleted: false,
+
+      // Full Word Table
+      tableSearch: "",
+      tableCategory: "ALL",
+
+      // Manage Lists Modal
+      modalOpen: false,
+      modalTab: "quickPaste",
+      qpTargetMode: "new", // 'new' or 'existing'
+      qpListName: getNextSuggestedListName(),
+      qpExistingList: BUILTIN_LIST_NAMES[0],
+      qpText: "",
+      vbTargetMode: "new",
+      vbListName: getNextSuggestedListName(),
+      vbExistingList: BUILTIN_LIST_NAMES[0],
+      vbClusters: [
+        { category: "", words: "", context: "", antonyms: "", related: "", tag: "" }
+      ],
+      manageDeleteConfirm: null,
+      manageRenameList: null,
+      manageRenameValue: "",
+      inlineDeleteList: null
+    };
+
+    function hasBonusOrAntonym(item) {
+      return Boolean(
+        (item.related && item.related.length > 0) ||
+        (item.antonyms && item.antonyms.length > 0)
+      );
+    }
+
+    function isAllListsSelected() {
+      return ALL_LIST_NAMES.length > 0 && ALL_LIST_NAMES.every((name) => state.selectedLists.has(name));
+    }
+
+    function matchesSelectedLists(item) {
+      return state.selectedLists.has(item.list);
+    }
+
+    function matchesFilter(item, filterKey) {
+      if (!matchesSelectedLists(item)) return false;
+      switch (filterKey) {
+        case "flagged":
+          return Boolean(item.tag === "IMP" || item.tag === "new");
+        case "bonus":
+          return hasBonusOrAntonym(item);
+        case "practice":
+          return state.needsPractice.has(item.id);
+        case "mastered":
+          return state.mastered.has(item.id);
+        case "all":
+        default:
+          return true;
+      }
+    }
+
+    function getActiveDeckItems(respectCategoryFilter) {
+      const byId = new Map(VOCAB_DATA.map((item) => [item.id, item]));
+      return state.deckOrder
+        .map((id) => byId.get(id))
+        .filter((item) => {
+          if (!item || !matchesFilter(item, state.filter)) return false;
+          if (respectCategoryFilter && state.selectedCategoryCluster !== "ALL") {
+            return item.category === state.selectedCategoryCluster;
+          }
+          return true;
+        });
+    }
+
+    function renderContextBadgeHTML(contextVal) {
+      if (contextVal === "-") {
+        return '<span class="badge badge-neg">- Negative context</span>';
+      }
+      if (contextVal === "+") {
+        return '<span class="badge badge-pos">+ Positive context</span>';
+      }
+      return "";
+    }
+
+    function markItemMastered(id) {
+      state.mastered.add(id);
+      state.needsPractice.delete(id);
+      saveProgress();
+      updateHeaderStats();
+    }
+
+    function markItemNeedsPractice(id) {
+      state.needsPractice.add(id);
+      state.mastered.delete(id);
+      saveProgress();
+      updateHeaderStats();
+    }
+
+    /* ==========================================================================
+       4. HEADER, LIST SELECTOR & FILTER PILLS
+       ========================================================================== */
+    function updateHeaderStats() {
+      const listScopedItems = VOCAB_DATA.filter(matchesSelectedLists);
+      const total = listScopedItems.length;
+      const masteredCount = listScopedItems.filter((i) => state.mastered.has(i.id)).length;
+      const practiceCount = listScopedItems.filter((i) => state.needsPractice.has(i.id)).length;
+      const pct = total > 0 ? Math.round((masteredCount / total) * 100) : 0;
+
+      const scopeLabel = isAllListsSelected()
+        ? "All Lists"
+        : Array.from(state.selectedLists).join(" + ");
+
+      document.getElementById("headerSubtitle").textContent =
+        ALL_LIST_NAMES.length + " Lists · " + VOCAB_DATA.length + " Total Words · Active Scope: " + scopeLabel;
+
+      document.getElementById("masteryText").innerHTML =
+        "<strong>" + masteredCount + " / " + total + "</strong> Mastered in " + escapeHTML(scopeLabel) + " (" + pct + "%)";
+      document.getElementById("masteryProgressFill").style.width = pct + "%";
+      document.getElementById("practiceCountBadge").textContent = "Needs Practice: " + practiceCount;
+
+      renderListSelectorPills();
+      renderDeckFilterPills();
+    }
+
+    function renderListSelectorPills() {
+      const row = document.getElementById("listSelectorRow");
+      const allActive = isAllListsSelected();
+      const totalMasteredAll = VOCAB_DATA.filter((i) => state.mastered.has(i.id)).length;
+
+      const listButtons = [];
+      if (ALL_LIST_NAMES.length > 0) {
+        listButtons.push({
+          key: "ALL",
+          label: "All Lists",
+          active: allActive,
+          sub: totalMasteredAll + "/" + VOCAB_DATA.length,
+          deletable: false
+        });
+      }
+
+      ALL_LIST_NAMES.forEach((listName) => {
+        const items = VOCAB_DATA.filter((i) => i.list === listName);
+        const mCount = items.filter((i) => state.mastered.has(i.id)).length;
+        const isActive = !allActive
+          ? state.selectedLists.has(listName)
+          : state.multiSelectLists && state.selectedLists.has(listName);
+        const displayLabel = /^List\s+\d+$/i.test(listName) ? "Vocab " + listName : listName;
+
+        listButtons.push({
+          key: listName,
+          label: displayLabel,
+          active: isActive,
+          sub: mCount + "/" + items.length,
+          deletable: true
+        });
+      });
+
+      row.innerHTML =
+        listButtons
+          .map((b) => {
+            return (
+              '<button type="button" class="list-pill ' +
+              (b.active ? "active" : "") +
+              '" data-list-key="' +
+              escapeHTML(b.key) +
+              '">' +
+              "<span>" +
+              escapeHTML(b.label) +
+              "</span>" +
+              '<span class="list-pill-sub">' +
+              escapeHTML(b.sub) +
+              "</span>" +
+              (b.deletable
+                ? '<span class="list-pill-del" role="button" tabindex="0" data-del-pill="' +
+                  escapeHTML(b.key) +
+                  '" title="Delete ' +
+                  escapeHTML(b.label) +
+                  '" aria-label="Delete ' +
+                  escapeHTML(b.label) +
+                  '">&times;</span>'
+                : "") +
+              "</button>"
+            );
+          })
+          .join("") +
+        '<button type="button" class="list-pill list-pill-add" id="btnPillNewList">+ New List</button>';
+
+      row.querySelectorAll(".list-pill[data-list-key]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const key = btn.dataset.listKey;
+          if (key === "ALL") {
+            state.selectedLists = new Set(ALL_LIST_NAMES);
+          } else if (state.multiSelectLists) {
+            if (state.selectedLists.has(key)) {
+              if (state.selectedLists.size > 1) {
+                state.selectedLists.delete(key);
+              } else {
+                showToast("At least one vocabulary list must stay selected.");
+                return;
+              }
+            } else {
+              state.selectedLists.add(key);
+            }
+          } else {
+            state.selectedLists = new Set([key]);
+          }
+
+          const validCats = new Set(VOCAB_DATA.filter(matchesSelectedLists).map((i) => i.category));
+          if (state.selectedCategoryCluster !== "ALL" && !validCats.has(state.selectedCategoryCluster)) {
+            state.selectedCategoryCluster = "ALL";
+          }
+
+          state.inlineDeleteList = null;
+          resetCurrentModeSession();
+          updateHeaderStats();
+          renderMainStage();
+        });
+      });
+
+      row.querySelectorAll(".list-pill-del").forEach((delEl) => {
+        const triggerDelete = (e) => {
+          e.stopPropagation();
+          e.preventDefault();
+          state.inlineDeleteList = delEl.dataset.delPill;
+          renderInlineDeleteBar();
+        };
+        delEl.addEventListener("click", triggerDelete);
+        delEl.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") triggerDelete(e);
+        });
+      });
+
+      const newListPill = document.getElementById("btnPillNewList");
+      if (newListPill) {
+        newListPill.addEventListener("click", () => openManageModal("quickPaste"));
+      }
+
+      renderInlineDeleteBar();
+    }
+
+    function renderInlineDeleteBar() {
+      const bar = document.getElementById("listDeleteConfirmBar");
+      if (!bar) return;
+      const target = state.inlineDeleteList;
+      if (!target || !ALL_LIST_NAMES.includes(target)) {
+        bar.classList.remove("open");
+        bar.innerHTML = "";
+        return;
+      }
+      const count = VOCAB_DATA.filter((i) => i.list === target).length;
+      const displayLabel = /^List\s+\d+$/i.test(target) ? "Vocab " + target : target;
+
+      bar.innerHTML =
+        '<span>Delete "' +
+        escapeHTML(displayLabel) +
+        '" and its ' +
+        count +
+        " word" +
+        (count !== 1 ? "s" : "") +
+        "?</span>" +
+        '<div class="reset-confirm-actions">' +
+        '<button type="button" class="btn-confirm-yes" id="btnInlineDelYes">Yes, Delete List</button>' +
+        '<button type="button" class="btn-confirm-no" id="btnInlineDelNo">Cancel</button>' +
+        "</div>";
+      bar.classList.add("open");
+
+      document.getElementById("btnInlineDelYes").addEventListener("click", () => {
+        deleteListByName(target);
+      });
+      document.getElementById("btnInlineDelNo").addEventListener("click", () => {
+        state.inlineDeleteList = null;
+        renderInlineDeleteBar();
+      });
+    }
+
+    function renderDeckFilterPills() {
+      const scoped = VOCAB_DATA.filter(matchesSelectedLists);
+      const counts = {
+        all: scoped.length,
+        practice: scoped.filter((i) => state.needsPractice.has(i.id)).length,
+        mastered: scoped.filter((i) => state.mastered.has(i.id)).length,
+        bonus: scoped.filter(hasBonusOrAntonym).length,
+        flagged: scoped.filter((i) => i.tag === "IMP" || i.tag === "new").length
+      };
+
+      const pills = [
+        { key: "all", label: "All (" + counts.all + ")" },
+        { key: "practice", label: "Needs Practice (" + counts.practice + ")" },
+        { key: "mastered", label: "Mastered (" + counts.mastered + ")" },
+        { key: "bonus", label: "With Antonyms / Bonus (" + counts.bonus + ")" },
+        { key: "flagged", label: "Flagged IMP / New (" + counts.flagged + ")" }
+      ];
+
+      const row = document.getElementById("deckFilterRow");
+      row.innerHTML = pills
+        .map((p) => {
+          return (
+            '<button type="button" class="filter-pill ' +
+            (state.filter === p.key ? "active" : "") +
+            '" data-filter="' +
+            p.key +
+            '">' +
+            escapeHTML(p.label) +
+            "</button>"
+          );
+        })
+        .join("");
+
+      row.querySelectorAll(".filter-pill").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.filter = btn.dataset.filter;
+          resetCurrentModeSession();
+          renderDeckFilterPills();
+          renderMainStage();
+        });
+      });
+    }
+
+    function resetCurrentModeSession() {
+      state.fcIndex = 0;
+      state.fcFlipped = false;
+      state.fcCompleted = false;
+      state.fcSessionMissed.clear();
+      state.fcSessionReviewed.clear();
+
+      if (state.mode === "categoryQuiz") {
+        initCategoryQuiz();
+      } else if (state.mode === "bonusDrill") {
+        initBonusDrill();
+      }
+    }
+
+    /* ==========================================================================
+       5. MODE 1: FLASHCARDS (3D FLIP & SELF-RATING)
+       ========================================================================== */
+    function renderFlashcardsMode(container) {
+      const deck = getActiveDeckItems(false);
+
+      if (deck.length === 0) {
+        container.innerHTML =
+          '<div class="empty-state-card">' +
+          "<h2>No Cards in This Filter</h2>" +
+          '<p class="summary-subtitle">' +
+          (state.filter === "practice"
+            ? "Your Needs Practice deck is empty for the selected list(s). Mark cards as Still Learning or miss a quiz question to add them here."
+            : "No vocabulary entries match the currently selected list(s) and sub-filter.") +
+          "</p>" +
+          '<button type="button" class="btn-primary-action" id="btnResetFilterAll">Show All in Selection</button>' +
+          "</div>";
+
+        document.getElementById("btnResetFilterAll").addEventListener("click", () => {
+          state.filter = "all";
+          resetCurrentModeSession();
+          renderDeckFilterPills();
+          renderMainStage();
+        });
+        return;
+      }
+
+      if (state.fcCompleted) {
+        renderFlashcardSummary(container, deck);
+        return;
+      }
+
+      if (state.fcIndex >= deck.length) state.fcIndex = deck.length - 1;
+      if (state.fcIndex < 0) state.fcIndex = 0;
+
+      const item = deck[state.fcIndex];
+      const isMastered = state.mastered.has(item.id);
+      const isLearning = state.needsPractice.has(item.id);
+      const progressPct = Math.round(((state.fcIndex + 1) / deck.length) * 100);
+
+      const cluePills = [];
+      if (item.context === "+") {
+        cluePills.push('<span class="clue-pill">Positive (+)</span>');
+      } else if (item.context === "-") {
+        cluePills.push('<span class="clue-pill">Negative (-)</span>');
+      }
+      if (item.antonyms && item.antonyms.length > 0) {
+        cluePills.push('<span class="clue-pill">Has Antonym (X)</span>');
+      }
+      if (item.related && item.related.length > 0) {
+        cluePills.push(
+          '<span class="clue-pill">+' +
+            item.related.length +
+            " Bonus Word" +
+            (item.related.length > 1 ? "s" : "") +
+            "</span>"
+        );
+      }
+
+      const statusBadge = isMastered
+        ? '<span class="badge badge-mastered">Mastered</span>'
+        : isLearning
+        ? '<span class="badge badge-learning">Still Learning</span>'
+        : "";
+
+      container.innerHTML =
+        '<div class="fc-stage">' +
+        '<div class="fc-toolbar">' +
+        '<span class="fc-counter">Card <strong>' +
+        (state.fcIndex + 1) +
+        "</strong> of " +
+        deck.length +
+        "</span>" +
+        '<div class="fc-deck-actions">' +
+        '<button type="button" class="btn-ghost" id="btnShuffleDeck">Shuffle Deck</button>' +
+        '<button type="button" class="btn-ghost" id="btnResetOrder">Original Order</button>' +
+        "</div>" +
+        "</div>" +
+        '<div class="fc-progress-bar">' +
+        '<div class="fc-progress-fill" style="width: ' +
+        progressPct +
+        '%;"></div>' +
+        "</div>" +
+        '<div class="flashcard-scene">' +
+        '<div class="flashcard ' +
+        (state.fcFlipped ? "is-flipped" : "") +
+        '" id="activeFlashcard" role="button" tabindex="0" aria-label="Flashcard for ' +
+        escapeHTML(item.word) +
+        '. Click or press Space to flip.">' +
+        // CARD FRONT
+        '<div class="card-face card-face-front">' +
+        '<div class="card-top-meta">' +
+        '<div class="card-meta-left">' +
+        '<span class="badge badge-list">' +
+        escapeHTML(item.list) +
+        "</span>" +
+        (item.tag === "IMP" ? '<span class="badge badge-imp">IMP</span>' : "") +
+        (item.tag === "new" ? '<span class="badge badge-new">new</span>' : "") +
+        "</div>" +
+        '<div class="card-meta-right">' +
+        statusBadge +
+        "</div>" +
+        "</div>" +
+        '<div class="card-center-word">' +
+        '<h2 class="word-prompt">' +
+        escapeHTML(item.word) +
+        "</h2>" +
+        (cluePills.length > 0 ? '<div class="clue-row">' + cluePills.join("") + "</div>" : "") +
+        "</div>" +
+        '<div class="flip-hint">Tap card or press Space to flip</div>' +
+        "</div>" +
+        // CARD BACK
+        '<div class="card-face card-face-back">' +
+        '<div class="card-top-meta">' +
+        '<div class="card-meta-left">' +
+        '<span class="back-word-header">' +
+        escapeHTML(item.word) +
+        "</span>" +
+        '<span class="badge badge-list">' +
+        escapeHTML(item.list) +
+        "</span>" +
+        "</div>" +
+        '<div class="card-meta-right">' +
+        renderContextBadgeHTML(item.context) +
+        "</div>" +
+        "</div>" +
+        '<div class="back-main-content">' +
+        '<div class="category-box">' +
+        '<p class="category-box-label">Category / High-Level Definition</p>' +
+        '<p class="category-box-value">' +
+        escapeHTML(item.category) +
+        "</p>" +
+        "</div>" +
+        (item.related && item.related.length > 0
+          ? '<div class="extra-info-row">' +
+            item.related
+              .map((r) => '<span class="chip-related">+ ' + escapeHTML(r) + "</span>")
+              .join("") +
+            "</div>"
+          : "") +
+        (item.antonyms && item.antonyms.length > 0
+          ? '<div class="extra-info-row">' +
+            item.antonyms
+              .map((a) => '<span class="chip-antonym"><span class="x-mark">X</span> ' + escapeHTML(a) + "</span>")
+              .join("") +
+            "</div>"
+          : "") +
+        "</div>" +
+        '<div class="flip-hint">Rate your recall below or swipe left/right</div>' +
+        "</div>" +
+        "</div>" +
+        "</div>" +
+        '<div class="fc-controls">' +
+        '<button type="button" class="btn-nav" id="btnPrevCard" ' +
+        (state.fcIndex === 0 ? "disabled" : "") +
+        ">&larr; Prev</button>" +
+        '<button type="button" class="btn-rate-learning" id="btnMarkLearning">Still Learning</button>' +
+        '<button type="button" class="btn-rate-mastered" id="btnMarkMastered">Mastered &check;</button>' +
+        '<button type="button" class="btn-nav" id="btnNextCard">Next &rarr;</button>' +
+        "</div>" +
+        '<div class="kbd-hints">' +
+        "Shortcuts: <kbd>Space</kbd> Flip &middot; <kbd>&larr;</kbd>/<kbd>&rarr;</kbd> Prev/Next &middot; <kbd>1</kbd> Still Learning &middot; <kbd>2</kbd> Mastered" +
+        "</div>" +
+        "</div>";
+
+      const cardEl = document.getElementById("activeFlashcard");
+      cardEl.addEventListener("click", () => {
+        state.fcFlipped = !state.fcFlipped;
+        cardEl.classList.toggle("is-flipped", state.fcFlipped);
+      });
+
+      // Touch Swipe Support
+      let touchStartX = 0;
+      let touchStartY = 0;
+      cardEl.addEventListener(
+        "touchstart",
+        (e) => {
+          if (e.touches && e.touches.length > 0) {
+            touchStartX = e.touches[0].clientX;
+            touchStartY = e.touches[0].clientY;
+          }
+        },
+        { passive: true }
+      );
+      cardEl.addEventListener(
+        "touchend",
+        (e) => {
+          if (!e.changedTouches || e.changedTouches.length === 0) return;
+          const dx = e.changedTouches[0].clientX - touchStartX;
+          const dy = e.changedTouches[0].clientY - touchStartY;
+          if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+            if (dx < 0) advanceFlashcard(deck.length, 1);
+            else advanceFlashcard(deck.length, -1);
+          }
+        },
+        { passive: true }
+      );
+
+      document.getElementById("btnShuffleDeck").addEventListener("click", () => {
+        state.deckOrder = shuffleArray(state.deckOrder);
+        state.fcIndex = 0;
+        state.fcFlipped = false;
+        showToast("Deck shuffled!");
+        renderMainStage();
+      });
+
+      document.getElementById("btnResetOrder").addEventListener("click", () => {
+        state.deckOrder = VOCAB_DATA.map((i) => i.id);
+        state.fcIndex = 0;
+        state.fcFlipped = false;
+        showToast("Restored original notebook order.");
+        renderMainStage();
+      });
+
+      document.getElementById("btnPrevCard").addEventListener("click", () => {
+        advanceFlashcard(deck.length, -1);
+      });
+
+      document.getElementById("btnNextCard").addEventListener("click", () => {
+        advanceFlashcard(deck.length, 1);
+      });
+
+      document.getElementById("btnMarkLearning").addEventListener("click", () => {
+        markItemNeedsPractice(item.id);
+        state.fcSessionMissed.add(item.id);
+        state.fcSessionReviewed.add(item.id);
+        advanceFlashcard(deck.length, 1);
+      });
+
+      document.getElementById("btnMarkMastered").addEventListener("click", () => {
+        markItemMastered(item.id);
+        state.fcSessionMissed.delete(item.id);
+        state.fcSessionReviewed.add(item.id);
+        advanceFlashcard(deck.length, 1);
+      });
+    }
+
+    function advanceFlashcard(deckLength, delta) {
+      if (delta > 0) {
+        if (state.fcIndex + 1 >= deckLength) {
+          state.fcCompleted = true;
+          state.fcFlipped = false;
+        } else {
+          state.fcIndex += 1;
+          state.fcFlipped = false;
+        }
+      } else if (delta < 0 && state.fcIndex > 0) {
+        state.fcIndex -= 1;
+        state.fcFlipped = false;
+      }
+      renderMainStage();
+    }
+
+    function renderFlashcardSummary(container, deck) {
+      const missedCount = state.fcSessionMissed.size;
+      const reviewedCount = state.fcSessionReviewed.size;
+
+      container.innerHTML =
+        '<div class="summary-card">' +
+        "<h2>Deck Pass Complete!</h2>" +
+        '<p class="summary-subtitle">You reached the end of this ' +
+        deck.length +
+        "-card flashcard deck.</p>" +
+        '<div class="summary-metrics">' +
+        '<div class="metric-box"><div class="metric-val">' +
+        deck.length +
+        '</div><div class="metric-lbl">Total Cards</div></div>' +
+        '<div class="metric-box"><div class="metric-val">' +
+        reviewedCount +
+        '</div><div class="metric-lbl">Rated</div></div>' +
+        '<div class="metric-box"><div class="metric-val">' +
+        missedCount +
+        '</div><div class="metric-lbl">Still Learning</div></div>' +
+        "</div>" +
+        '<div class="summary-actions">' +
+        (missedCount > 0
+          ? '<button type="button" class="btn-primary-action" id="btnReviewMissedDeck">Practice Needs Practice Deck</button>'
+          : "") +
+        '<button type="button" class="btn-ghost" id="btnRestartDeckPass">Restart Deck</button>' +
+        "</div>" +
+        "</div>";
+
+      const btnReviewMissed = document.getElementById("btnReviewMissedDeck");
+      if (btnReviewMissed) {
+        btnReviewMissed.addEventListener("click", () => {
+          state.filter = "practice";
+          resetCurrentModeSession();
+          renderDeckFilterPills();
+          renderMainStage();
+        });
+      }
+
+      document.getElementById("btnRestartDeckPass").addEventListener("click", () => {
+        state.fcIndex = 0;
+        state.fcFlipped = false;
+        state.fcCompleted = false;
+        state.fcSessionMissed.clear();
+        state.fcSessionReviewed.clear();
+        renderMainStage();
+      });
+    }
+
+    /* ==========================================================================
+       6. MODE 2: CATEGORY QUIZ (MULTIPLE CHOICE)
+       ========================================================================== */
+    function initCategoryQuiz(customItems) {
+      const items = customItems || getActiveDeckItems(true);
+      state.quizQueue = shuffleArray(items);
+      state.quizIndex = 0;
+      state.quizScore = 0;
+      state.quizStreak = 0;
+      state.quizAnswered = false;
+      state.quizSelectedOption = null;
+      state.quizMissedIds = new Set();
+      state.quizCompleted = false;
+      prepareCategoryQuizOptions();
+    }
+
+    function prepareCategoryQuizOptions() {
+      if (state.quizIndex >= state.quizQueue.length) {
+        state.quizCompleted = true;
+        return;
+      }
+      const target = state.quizQueue[state.quizIndex];
+
+      if (!state.quizReverse) {
+        const scopedCats = Array.from(
+          new Set(
+            VOCAB_DATA.filter(matchesSelectedLists)
+              .map((i) => i.category)
+              .filter((c) => c !== target.category)
+          )
+        );
+        const globalCats = Array.from(
+          new Set(
+            VOCAB_DATA.map((i) => i.category).filter(
+              (c) => c !== target.category && !scopedCats.includes(c)
+            )
+          )
+        );
+        const distractors = [...shuffleArray(scopedCats), ...shuffleArray(globalCats)].slice(0, 3);
+        state.quizCurrentOptions = shuffleArray([
+          { label: target.category, isCorrect: true },
+          ...distractors.map((cat) => ({ label: cat, isCorrect: false }))
+        ]);
+      } else {
+        const scopedWords = VOCAB_DATA.filter(
+          (i) => matchesSelectedLists(i) && i.category !== target.category
+        );
+        const globalWords = VOCAB_DATA.filter(
+          (i) => !matchesSelectedLists(i) && i.category !== target.category
+        );
+        const distractors = [...shuffleArray(scopedWords), ...shuffleArray(globalWords)].slice(0, 3);
+        state.quizCurrentOptions = shuffleArray([
+          { label: target.word, isCorrect: true },
+          ...distractors.map((w) => ({ label: w.word, isCorrect: false }))
+        ]);
+      }
+    }
+
+    function renderCategoryQuizMode(container) {
+      const scopedCategories = Array.from(
+        new Set(VOCAB_DATA.filter(matchesSelectedLists).map((i) => i.category))
+      );
+
+      if (state.quizQueue.length === 0) {
+        container.innerHTML =
+          '<div class="empty-state-card">' +
+          "<h2>No Words Available for Quiz</h2>" +
+          '<p class="summary-subtitle">' +
+          (state.filter === "practice"
+            ? "Your Needs Practice deck is empty for the selected list(s). Switch to All to start a quiz."
+            : "No vocabulary entries match your active list and category filter.") +
+          "</p>" +
+          '<button type="button" class="btn-primary-action" id="btnQuizSwitchAll">Reset Sub-Filter</button>' +
+          "</div>";
+
+        document.getElementById("btnQuizSwitchAll").addEventListener("click", () => {
+          state.filter = "all";
+          state.selectedCategoryCluster = "ALL";
+          resetCurrentModeSession();
+          renderDeckFilterPills();
+          renderMainStage();
+        });
+        return;
+      }
+
+      if (state.quizCompleted) {
+        renderQuizSummary(container, {
+          title: "Category Quiz Complete!",
+          total: state.quizQueue.length,
+          score: state.quizScore,
+          missedIds: state.quizMissedIds,
+          onRetestMissed: (missedItems) => {
+            initCategoryQuiz(missedItems);
+            renderMainStage();
+          },
+          onRestart: () => {
+            initCategoryQuiz();
+            renderMainStage();
+          }
+        });
+        return;
+      }
+
+      const target = state.quizQueue[state.quizIndex];
+      const letters = ["A", "B", "C", "D"];
+
+      container.innerHTML =
+        '<div class="quiz-container">' +
+        '<div class="quiz-topbar">' +
+        '<div class="quiz-stats">' +
+        "<span>Question <strong>" +
+        (state.quizIndex + 1) +
+        "</strong> / " +
+        state.quizQueue.length +
+        "</span>" +
+        '<span class="score-pill">Score: ' +
+        state.quizScore +
+        "</span>" +
+        '<span class="streak-pill">Streak: ' +
+        state.quizStreak +
+        "</span>" +
+        "</div>" +
+        '<div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">' +
+        '<select class="category-select" id="quizClusterSelect" aria-label="Filter quiz by category cluster" style="min-height:34px; padding:4px 10px; font-size:0.78rem;">' +
+        '<option value="ALL">All Clusters (' +
+        scopedCategories.length +
+        ")</option>" +
+        scopedCategories
+          .map(
+            (cat) =>
+              '<option value="' +
+              escapeHTML(cat) +
+              '" ' +
+              (state.selectedCategoryCluster === cat ? "selected" : "") +
+              ">" +
+              escapeHTML(cat) +
+              "</option>"
+          )
+          .join("") +
+        "</select>" +
+        '<div class="direction-toggle" role="group" aria-label="Quiz Direction">' +
+        '<button type="button" class="dir-btn ' +
+        (!state.quizReverse ? "active" : "") +
+        '" id="btnDirWordToCat">Word &rarr; Category</button>' +
+        '<button type="button" class="dir-btn ' +
+        (state.quizReverse ? "active" : "") +
+        '" id="btnDirCatToWord">Category &rarr; Word</button>' +
+        "</div>" +
+        "</div>" +
+        "</div>" +
+        '<div class="quiz-card">' +
+        '<div class="card-meta-left">' +
+        '<span class="badge badge-list">' +
+        escapeHTML(target.list) +
+        "</span>" +
+        (target.tag === "IMP" ? '<span class="badge badge-imp">IMP</span>' : "") +
+        (target.tag === "new" ? '<span class="badge badge-new">new</span>' : "") +
+        (!state.quizReverse ? renderContextBadgeHTML(target.context) : "") +
+        "</div>" +
+        '<p class="quiz-prompt-label">' +
+        (!state.quizReverse
+          ? "Select the matching Category / Definition for:"
+          : "Which vocabulary word belongs to this Category / Definition?") +
+        "</p>" +
+        '<h2 class="quiz-prompt-main">' +
+        escapeHTML(!state.quizReverse ? target.word : target.category) +
+        "</h2>" +
+        '<div class="options-grid" id="quizOptionsGrid">' +
+        state.quizCurrentOptions
+          .map((opt, idx) => {
+            let cls = "option-btn";
+            if (state.quizAnswered) {
+              if (opt.isCorrect) cls += " correct";
+              else if (state.quizSelectedOption === idx) cls += " wrong";
+            }
+            return (
+              '<button type="button" class="' +
+              cls +
+              '" data-opt-idx="' +
+              idx +
+              '" ' +
+              (state.quizAnswered ? "disabled" : "") +
+              ">" +
+              '<span class="option-letter">' +
+              letters[idx] +
+              "</span>" +
+              "<span>" +
+              escapeHTML(opt.label) +
+              "</span>" +
+              "</button>"
+            );
+          })
+          .join("") +
+        "</div>" +
+        (state.quizAnswered
+          ? renderFullItemFeedbackHTML(
+              target,
+              Boolean(state.quizCurrentOptions[state.quizSelectedOption]?.isCorrect),
+              "btnNextQuizQ",
+              state.quizIndex === state.quizQueue.length - 1
+            )
+          : "") +
+        "</div>" +
+        "</div>";
+
+      document.getElementById("quizClusterSelect").addEventListener("change", (e) => {
+        state.selectedCategoryCluster = e.target.value;
+        initCategoryQuiz();
+        renderMainStage();
+      });
+
+      document.getElementById("btnDirWordToCat").addEventListener("click", () => {
+        if (state.quizReverse) {
+          state.quizReverse = false;
+          initCategoryQuiz(state.quizQueue);
+          renderMainStage();
+        }
+      });
+
+      document.getElementById("btnDirCatToWord").addEventListener("click", () => {
+        if (!state.quizReverse) {
+          state.quizReverse = true;
+          initCategoryQuiz(state.quizQueue);
+          renderMainStage();
+        }
+      });
+
+      document.querySelectorAll("#quizOptionsGrid .option-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (state.quizAnswered) return;
+          const idx = Number(btn.dataset.optIdx);
+          state.quizAnswered = true;
+          state.quizSelectedOption = idx;
+
+          const chosen = state.quizCurrentOptions[idx];
+          if (chosen && chosen.isCorrect) {
+            state.quizScore += 1;
+            state.quizStreak += 1;
+          } else {
+            state.quizStreak = 0;
+            state.quizMissedIds.add(target.id);
+            markItemNeedsPractice(target.id);
+          }
+          renderMainStage();
+        });
+      });
+
+      const nextBtn = document.getElementById("btnNextQuizQ");
+      if (nextBtn) {
+        nextBtn.addEventListener("click", () => {
+          state.quizIndex += 1;
+          state.quizAnswered = false;
+          state.quizSelectedOption = null;
+          prepareCategoryQuizOptions();
+          renderMainStage();
+        });
+      }
+    }
+
+    /* ==========================================================================
+       7. MODE 3: BONUS & ANTONYM DRILL
+       ========================================================================== */
+    function getBonusDrillCandidates() {
+      const active = getActiveDeckItems(false).filter(hasBonusOrAntonym);
+      if (active.length > 0) return active;
+      return VOCAB_DATA.filter((item) => matchesSelectedLists(item) && hasBonusOrAntonym(item));
+    }
+
+    function initBonusDrill(customItems) {
+      const items = customItems || getBonusDrillCandidates();
+      state.drillQueue = shuffleArray(items);
+      state.drillIndex = 0;
+      state.drillScore = 0;
+      state.drillStreak = 0;
+      state.drillAnswered = false;
+      state.drillSelectedOption = null;
+      state.drillMissedIds = new Set();
+      state.drillCompleted = false;
+      prepareBonusDrillOptions();
+    }
+
+    function formatBonusTargetLabel(item) {
+      const parts = [];
+      if (item.antonyms && item.antonyms.length > 0) {
+        parts.push("X " + item.antonyms.join(", "));
+      }
+      if (item.related && item.related.length > 0) {
+        parts.push("+ " + item.related.join(", "));
+      }
+      return parts.join(" | ");
+    }
+
+    function prepareBonusDrillOptions() {
+      if (state.drillIndex >= state.drillQueue.length) {
+        state.drillCompleted = true;
+        return;
+      }
+      const target = state.drillQueue[state.drillIndex];
+      const allBonusItems = VOCAB_DATA.filter(
+        (i) => hasBonusOrAntonym(i) && i.id !== target.id
+      );
+
+      if (!state.drillReverse) {
+        const correctLabel = formatBonusTargetLabel(target);
+        const distractors = shuffleArray(allBonusItems)
+          .map((i) => formatBonusTargetLabel(i))
+          .filter((lbl) => lbl !== correctLabel);
+        const uniqueDistractors = Array.from(new Set(distractors)).slice(0, 3);
+        state.drillCurrentOptions = shuffleArray([
+          { label: correctLabel, isCorrect: true },
+          ...uniqueDistractors.map((lbl) => ({ label: lbl, isCorrect: false }))
+        ]);
+      } else {
+        const distractors = shuffleArray(allBonusItems).slice(0, 3);
+        state.drillCurrentOptions = shuffleArray([
+          { label: target.word, isCorrect: true },
+          ...distractors.map((i) => ({ label: i.word, isCorrect: false }))
+        ]);
+      }
+    }
+
+    function renderBonusDrillMode(container) {
+      if (state.drillQueue.length === 0) {
+        container.innerHTML =
+          '<div class="empty-state-card">' +
+          "<h2>No Antonym or Bonus Entries in Selection</h2>" +
+          '<p class="summary-subtitle">The selected list(s) do not have attached X antonyms or bonus words. Try selecting All Lists or adding antonyms/bonus words to your custom list.</p>' +
+          "</div>";
+        return;
+      }
+
+      if (state.drillCompleted) {
+        renderQuizSummary(container, {
+          title: "Bonus & Antonym Drill Complete!",
+          total: state.drillQueue.length,
+          score: state.drillScore,
+          missedIds: state.drillMissedIds,
+          onRetestMissed: (missedItems) => {
+            initBonusDrill(missedItems);
+            renderMainStage();
+          },
+          onRestart: () => {
+            initBonusDrill();
+            renderMainStage();
+          }
+        });
+        return;
+      }
+
+      const target = state.drillQueue[state.drillIndex];
+      const letters = ["A", "B", "C", "D"];
+
+      container.innerHTML =
+        '<div class="quiz-container">' +
+        '<div class="quiz-topbar">' +
+        '<div class="quiz-stats">' +
+        "<span>Drill <strong>" +
+        (state.drillIndex + 1) +
+        "</strong> / " +
+        state.drillQueue.length +
+        "</span>" +
+        '<span class="score-pill">Score: ' +
+        state.drillScore +
+        "</span>" +
+        '<span class="streak-pill">Streak: ' +
+        state.drillStreak +
+        "</span>" +
+        "</div>" +
+        '<div class="direction-toggle" role="group" aria-label="Drill Direction">' +
+        '<button type="button" class="dir-btn ' +
+        (!state.drillReverse ? "active" : "") +
+        '" id="btnDrillForward">Word &rarr; Antonym / Bonus</button>' +
+        '<button type="button" class="dir-btn ' +
+        (state.drillReverse ? "active" : "") +
+        '" id="btnDrillReverse">Antonym / Bonus &rarr; Word</button>' +
+        "</div>" +
+        "</div>" +
+        '<div class="quiz-card">' +
+        '<div class="card-meta-left">' +
+        '<span class="badge badge-list">' +
+        escapeHTML(target.list) +
+        "</span>" +
+        '<span class="badge" style="background:#f1f5f9; color:var(--ink-secondary);">Cluster: ' +
+        escapeHTML(target.category) +
+        "</span>" +
+        "</div>" +
+        '<p class="quiz-prompt-label">' +
+        (!state.drillReverse
+          ? "Identify the attached Antonym (X) or Bonus Cluster for:"
+          : "Which vocabulary word pairs with this Antonym (X) / Bonus Cluster?") +
+        "</p>" +
+        '<h2 class="quiz-prompt-main">' +
+        escapeHTML(!state.drillReverse ? target.word : formatBonusTargetLabel(target)) +
+        "</h2>" +
+        '<div class="options-grid" id="drillOptionsGrid">' +
+        state.drillCurrentOptions
+          .map((opt, idx) => {
+            let cls = "option-btn";
+            if (state.drillAnswered) {
+              if (opt.isCorrect) cls += " correct";
+              else if (state.drillSelectedOption === idx) cls += " wrong";
+            }
+            return (
+              '<button type="button" class="' +
+              cls +
+              '" data-opt-idx="' +
+              idx +
+              '" ' +
+              (state.drillAnswered ? "disabled" : "") +
+              ">" +
+              '<span class="option-letter">' +
+              letters[idx] +
+              "</span>" +
+              "<span>" +
+              escapeHTML(opt.label) +
+              "</span>" +
+              "</button>"
+            );
+          })
+          .join("") +
+        "</div>" +
+        (state.drillAnswered
+          ? renderFullItemFeedbackHTML(
+              target,
+              Boolean(state.drillCurrentOptions[state.drillSelectedOption]?.isCorrect),
+              "btnNextDrillQ",
+              state.drillIndex === state.drillQueue.length - 1
+            )
+          : "") +
+        "</div>" +
+        "</div>";
+
+      document.getElementById("btnDrillForward").addEventListener("click", () => {
+        if (state.drillReverse) {
+          state.drillReverse = false;
+          initBonusDrill(state.drillQueue);
+          renderMainStage();
+        }
+      });
+
+      document.getElementById("btnDrillReverse").addEventListener("click", () => {
+        if (!state.drillReverse) {
+          state.drillReverse = true;
+          initBonusDrill(state.drillQueue);
+          renderMainStage();
+        }
+      });
+
+      document.querySelectorAll("#drillOptionsGrid .option-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (state.drillAnswered) return;
+          const idx = Number(btn.dataset.optIdx);
+          state.drillAnswered = true;
+          state.drillSelectedOption = idx;
+
+          const chosen = state.drillCurrentOptions[idx];
+          if (chosen && chosen.isCorrect) {
+            state.drillScore += 1;
+            state.drillStreak += 1;
+          } else {
+            state.drillStreak = 0;
+            state.drillMissedIds.add(target.id);
+            markItemNeedsPractice(target.id);
+          }
+          renderMainStage();
+        });
+      });
+
+      const nextBtn = document.getElementById("btnNextDrillQ");
+      if (nextBtn) {
+        nextBtn.addEventListener("click", () => {
+          state.drillIndex += 1;
+          state.drillAnswered = false;
+          state.drillSelectedOption = null;
+          prepareBonusDrillOptions();
+          renderMainStage();
+        });
+      }
+    }
+
+    function renderFullItemFeedbackHTML(item, isRight, nextBtnId, isLast) {
+      return (
+        '<div class="quiz-feedback-panel">' +
+        '<div class="feedback-banner ' +
+        (isRight ? "is-right" : "is-wrong") +
+        '">' +
+        (isRight ? "Spot on!" : "Missed — added to Needs Practice") +
+        "</div>" +
+        '<div class="feedback-details">' +
+        "<div><strong>" +
+        escapeHTML(item.word) +
+        "</strong> &rarr; <strong>" +
+        escapeHTML(item.category) +
+        "</strong> " +
+        renderContextBadgeHTML(item.context) +
+        "</div>" +
+        (item.related && item.related.length > 0
+          ? "<div><strong>Bonus / Related:</strong> " +
+            item.related
+              .map(
+                (w) =>
+                  '<span class="chip-related" style="padding:2px 8px; font-size:0.8rem;">' +
+                  escapeHTML(w) +
+                  "</span>"
+              )
+              .join(" ") +
+            "</div>"
+          : "") +
+        (item.antonyms && item.antonyms.length > 0
+          ? "<div><strong>Antonym:</strong> " +
+            item.antonyms
+              .map(
+                (a) =>
+                  '<span class="chip-antonym" style="padding:2px 8px; font-size:0.8rem;"><span class="x-mark">X</span> ' +
+                  escapeHTML(a) +
+                  "</span>"
+              )
+              .join(" ") +
+            "</div>"
+          : "") +
+        "</div>" +
+        '<button type="button" class="btn-next-question" id="' +
+        nextBtnId +
+        '">' +
+        (isLast ? "View Results Summary &rarr;" : "Next Question &rarr;") +
+        "</button>" +
+        "</div>"
+      );
+    }
+
+    function renderQuizSummary(container, cfg) {
+      const pct = cfg.total > 0 ? Math.round((cfg.score / cfg.total) * 100) : 0;
+      const missedItems = VOCAB_DATA.filter((i) => cfg.missedIds.has(i.id));
+
+      container.innerHTML =
+        '<div class="summary-card">' +
+        "<h2>" +
+        escapeHTML(cfg.title) +
+        "</h2>" +
+        '<p class="summary-subtitle">Here is how you scored on this round.</p>' +
+        '<div class="summary-metrics">' +
+        '<div class="metric-box"><div class="metric-val">' +
+        cfg.score +
+        " / " +
+        cfg.total +
+        '</div><div class="metric-lbl">Score</div></div>' +
+        '<div class="metric-box"><div class="metric-val">' +
+        pct +
+        '%</div><div class="metric-lbl">Accuracy</div></div>' +
+        '<div class="metric-box"><div class="metric-val">' +
+        missedItems.length +
+        '</div><div class="metric-lbl">Missed</div></div>' +
+        "</div>" +
+        '<div class="summary-actions">' +
+        (missedItems.length > 0
+          ? '<button type="button" class="btn-primary-action" id="btnRetestMissedRound">Retry Missed (' +
+            missedItems.length +
+            ")</button>"
+          : "") +
+        '<button type="button" class="btn-ghost" id="btnRestartRound">New Shuffled Round</button>' +
+        "</div>" +
+        "</div>";
+
+      const retryBtn = document.getElementById("btnRetestMissedRound");
+      if (retryBtn) {
+        retryBtn.addEventListener("click", () => cfg.onRetestMissed(missedItems));
+      }
+      document.getElementById("btnRestartRound").addEventListener("click", cfg.onRestart);
+    }
+
+    /* ==========================================================================
+       8. MODE 4: FULL WORD TABLE (SEARCHABLE, FILTERABLE & CUSTOM WORD ACTIONS)
+       ========================================================================== */
+    function renderWordTableMode(container) {
+      const uniqueCategories = Array.from(
+        new Set(VOCAB_DATA.filter(matchesSelectedLists).map((i) => i.category))
+      );
+      if (state.tableCategory !== "ALL" && !uniqueCategories.includes(state.tableCategory)) {
+        state.tableCategory = "ALL";
+      }
+
+      const q = state.tableSearch.trim().toLowerCase();
+      const filteredRows = VOCAB_DATA.filter((item) => {
+        if (!matchesFilter(item, state.filter)) return false;
+        if (state.tableCategory !== "ALL" && item.category !== state.tableCategory) return false;
+        if (!q) return true;
+        const haystack = [
+          item.word,
+          item.category,
+          item.list,
+          item.tag || "",
+          ...(item.related || []),
+          ...(item.antonyms || [])
+        ]
+          .join(" ")
+          .toLowerCase();
+        return haystack.includes(q);
+      });
+
+      container.innerHTML =
+        '<div class="table-wrapper-card">' +
+        '<div class="table-controls">' +
+        '<input type="search" class="search-input" id="tableSearchInput" placeholder="Search word, category, antonym, or bonus..." value="' +
+        escapeHTML(state.tableSearch) +
+        '" />' +
+        '<select class="category-select" id="tableCategorySelect" aria-label="Filter by category">' +
+        '<option value="ALL">All Categories (' +
+        uniqueCategories.length +
+        ")</option>" +
+        uniqueCategories
+          .map(
+            (cat) =>
+              '<option value="' +
+              escapeHTML(cat) +
+              '" ' +
+              (state.tableCategory === cat ? "selected" : "") +
+              ">" +
+              escapeHTML(cat) +
+              "</option>"
+          )
+          .join("") +
+        "</select>" +
+        '<button type="button" class="btn-accent" id="btnTableQuickAdd">+ Add Words</button>' +
+        "</div>" +
+        '<div style="font-size:0.8rem; color:var(--ink-muted); font-weight:600; margin-bottom:10px;">Showing ' +
+        filteredRows.length +
+        " entries</div>" +
+        '<div class="table-scroll">' +
+        "<table>" +
+        "<thead><tr>" +
+        "<th>List</th>" +
+        "<th>Word</th>" +
+        "<th>Category / Definition</th>" +
+        "<th>Context / Notes</th>" +
+        "<th>Antonyms &amp; Bonus</th>" +
+        "<th>Status</th>" +
+        "</tr></thead>" +
+        "<tbody>" +
+        (filteredRows.length === 0
+          ? '<tr><td colspan="6" style="text-align:center; padding:24px; color:var(--ink-muted);">No matching words found.</td></tr>'
+          : filteredRows
+              .map((item) => {
+                const isMastered = state.mastered.has(item.id);
+                const isPractice = state.needsPractice.has(item.id);
+                const statusClass = isMastered
+                  ? "is-mastered"
+                  : isPractice
+                  ? "is-practice"
+                  : "";
+                const statusText = isMastered
+                  ? "Mastered"
+                  : isPractice
+                  ? "Needs Practice"
+                  : "Unrated";
+
+                const extras = [];
+                if (item.antonyms && item.antonyms.length > 0) {
+                  item.antonyms.forEach((a) => {
+                    extras.push(
+                      '<span class="chip-antonym" style="padding:2px 7px; font-size:0.76rem; margin:1px;"><span class="x-mark">X</span> ' +
+                        escapeHTML(a) +
+                        "</span>"
+                    );
+                  });
+                }
+                if (item.related && item.related.length > 0) {
+                  item.related.forEach((r) => {
+                    extras.push(
+                      '<span class="chip-related" style="padding:2px 7px; font-size:0.76rem; margin:1px;">+ ' +
+                        escapeHTML(r) +
+                        "</span>"
+                    );
+                  });
+                }
+
+                const notes = [];
+                if (item.context === "-") notes.push('<span class="badge badge-neg">- Neg</span>');
+                if (item.context === "+") notes.push('<span class="badge badge-pos">+ Pos</span>');
+                if (item.tag === "IMP") notes.push('<span class="badge badge-imp">IMP</span>');
+                if (item.tag === "new") notes.push('<span class="badge badge-new">new</span>');
+
+                return (
+                  "<tr>" +
+                  '<td><span class="badge ' +
+                  (item.isCustom ? "badge-custom" : "badge-list") +
+                  '">' +
+                  escapeHTML(item.list) +
+                  "</span></td>" +
+                  '<td class="table-word-cell">' +
+                  escapeHTML(item.word) +
+                  "</td>" +
+                  '<td style="font-weight:600;">' +
+                  escapeHTML(item.category) +
+                  "</td>" +
+                  "<td>" +
+                  (notes.length > 0 ? notes.join(" ") : '<span style="color:var(--ink-muted);">&mdash;</span>') +
+                  "</td>" +
+                  "<td>" +
+                  (extras.length > 0 ? extras.join(" ") : '<span style="color:var(--ink-muted);">&mdash;</span>') +
+                  "</td>" +
+                  '<td style="white-space:nowrap;">' +
+                  '<button type="button" class="status-toggle-btn ' +
+                  statusClass +
+                  '" data-toggle-id="' +
+                  item.id +
+                  '">' +
+                  statusText +
+                  "</button>" +
+                  (item.isCustom
+                    ? '<button type="button" class="btn-del-word" data-del-word-id="' +
+                      item.id +
+                      '" title="Delete custom word">&times;</button>'
+                    : "") +
+                  "</td>" +
+                  "</tr>"
+                );
+              })
+              .join("")) +
+        "</tbody>" +
+        "</table>" +
+        "</div>" +
+        "</div>";
+
+      const searchInput = document.getElementById("tableSearchInput");
+      searchInput.addEventListener("input", (e) => {
+        state.tableSearch = e.target.value;
+        renderWordTableMode(container);
+        const restoredInput = document.getElementById("tableSearchInput");
+        if (restoredInput) {
+          restoredInput.focus();
+          restoredInput.setSelectionRange(restoredInput.value.length, restoredInput.value.length);
+        }
+      });
+
+      document.getElementById("tableCategorySelect").addEventListener("change", (e) => {
+        state.tableCategory = e.target.value;
+        renderWordTableMode(container);
+      });
+
+      document.getElementById("btnTableQuickAdd").addEventListener("click", () => {
+        openManageModal("visualBuilder");
+      });
+
+      container.querySelectorAll(".status-toggle-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = Number(btn.dataset.toggleId);
+          if (state.mastered.has(id)) {
+            markItemNeedsPractice(id);
+          } else if (state.needsPractice.has(id)) {
+            state.needsPractice.delete(id);
+            state.mastered.delete(id);
+            saveProgress();
+            updateHeaderStats();
+          } else {
+            markItemMastered(id);
+          }
+          renderWordTableMode(container);
+        });
+      });
+
+      container.querySelectorAll(".btn-del-word").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = Number(btn.dataset.delWordId);
+          customEntries = customEntries.filter((e) => e.id !== id);
+          state.mastered.delete(id);
+          state.needsPractice.delete(id);
+          saveProgress();
+          saveCustomEntries();
+          updateHeaderStats();
+          renderWordTableMode(container);
+          showToast("Deleted custom word.");
+        });
+      });
+    }
+
+    /* ==========================================================================
+       9. ADD & MANAGE LISTS MODAL (QUICK PASTE, VISUAL BUILDER, MANAGE/IMPORT/EXPORT)
+       ========================================================================== */
+    function parseWordWithTag(rawWord, defaultTag) {
+      let word = rawWord.trim();
+      let tag = defaultTag || undefined;
+      const impMatch = word.match(/\s*\[IMP\]$/i);
+      const newMatch = word.match(/\s*\[new\]$/i);
+      if (impMatch) {
+        tag = "IMP";
+        word = word.replace(/\s*\[IMP\]$/i, "").trim();
+      } else if (newMatch) {
+        tag = "new";
+        word = word.replace(/\s*\[new\]$/i, "").trim();
+      }
+      return { word, tag };
+    }
+
+    /**
+     * Parses Quick Paste input supporting:
+     * 1) Smart Cluster Format (blocks separated by blank lines):
+     *    CATEGORY NAME (+) | X Antonym1, Antonym2 | + Bonus1, Bonus2
+     *    Word1, Word2 [IMP], Word3 [new]
+     * 2) Pipe-delimited single-word lines:
+     *    Word | Category | +/- | X Antonyms | + Bonus | IMP/new
+     */
+    function parseQuickPasteText(text) {
+      const blocks = text
+        .replace(/\r\n/g, "\n")
+        .split(/\n\s*\n/)
+        .map((b) => b.trim())
+        .filter(Boolean);
+
+      const clusters = [];
+
+      blocks.forEach((block) => {
+        const lines = block
+          .split("\n")
+          .map((l) => l.trim())
+          .filter(Boolean);
+        if (lines.length === 0) return;
+
+        // Check if every line is a pipe-delimited single-word entry (2+ pipes or single line with pipe)
+        const allPipeSingleLines =
+          lines.every((l) => l.includes("|")) &&
+          (lines.length === 1 || lines.every((l) => !l.includes(",") || l.split("|").length >= 2));
+
+        if (allPipeSingleLines && lines.length >= 1 && !lines[0].match(/\|\s*[X+]\s+/i)) {
+          lines.forEach((line) => {
+            const parts = line.split("|").map((p) => p.trim());
+            if (parts.length < 2 || !parts[0] || !parts[1]) return;
+            const parsedWord = parseWordWithTag(parts[0], undefined);
+            const category = parts[1];
+            let context = undefined;
+            const antonyms = [];
+            const related = [];
+            let tag = parsedWord.tag;
+
+            for (let i = 2; i < parts.length; i++) {
+              const p = parts[i];
+              if (!p) continue;
+              if (p === "+" || p === "-") {
+                context = p;
+              } else if (/^X\s+/i.test(p)) {
+                p.replace(/^X\s+/i, "")
+                  .split(",")
+                  .map((s) => s.trim())
+                  .filter(Boolean)
+                  .forEach((a) => antonyms.push(a));
+              } else if (/^\+\s+/.test(p)) {
+                p.replace(/^\+\s+/, "")
+                  .split(",")
+                  .map((s) => s.trim())
+                  .filter(Boolean)
+                  .forEach((r) => related.push(r));
+              } else if (/^IMP$/i.test(p)) {
+                tag = "IMP";
+              } else if (/^new$/i.test(p)) {
+                tag = "new";
+              }
+            }
+
+            if (parsedWord.word) {
+              clusters.push({
+                category,
+                context,
+                antonyms,
+                related,
+                words: [{ word: parsedWord.word, tag }]
+              });
+            }
+          });
+          return;
+        }
+
+        // Otherwise, Smart Cluster Format: first line is header, remaining lines are words
+        if (lines.length < 2) return;
+        const headerParts = lines[0].split("|").map((p) => p.trim());
+        const category = headerParts[0];
+        if (!category) return;
+
+        let context = undefined;
+        if (/\(\+\)/.test(category)) context = "+";
+        else if (/\(-\)/.test(category)) context = "-";
+
+        const antonyms = [];
+        const related = [];
+        let defaultTag = undefined;
+
+        for (let i = 1; i < headerParts.length; i++) {
+          const p = headerParts[i];
+          if (!p) continue;
+          if (p === "+" || p === "-") {
+            context = p;
+          } else if (/^X\s+/i.test(p)) {
+            p.replace(/^X\s+/i, "")
+              .split(",")
+              .map((s) => s.trim())
+              .filter(Boolean)
+              .forEach((a) => antonyms.push(a));
+          } else if (/^\+\s+/.test(p)) {
+            p.replace(/^\+\s+/, "")
+              .split(",")
+              .map((s) => s.trim())
+              .filter(Boolean)
+              .forEach((r) => related.push(r));
+          } else if (/^IMP$/i.test(p)) {
+            defaultTag = "IMP";
+          } else if (/^new$/i.test(p)) {
+            defaultTag = "new";
+          }
+        }
+
+        const wordStrings = lines
+          .slice(1)
+          .join(",")
+          .split(",")
+          .map((w) => w.trim())
+          .filter(Boolean);
+
+        const words = wordStrings
+          .map((raw) => parseWordWithTag(raw, defaultTag))
+          .filter((w) => w.word.length > 0);
+
+        if (words.length > 0) {
+          clusters.push({ category, context, antonyms, related, words });
+        }
+      });
+
+      return clusters;
+    }
+
+    function openManageModal(tabName, targetExistingList) {
+      state.modalOpen = true;
+      state.modalTab = tabName || "quickPaste";
+      state.manageDeleteConfirm = null;
+      state.manageRenameList = null;
+
+      if (targetExistingList) {
+        state.qpTargetMode = "existing";
+        state.qpExistingList = targetExistingList;
+        state.vbTargetMode = "existing";
+        state.vbExistingList = targetExistingList;
+      } else {
+        state.qpListName = getNextSuggestedListName();
+        state.vbListName = getNextSuggestedListName();
+      }
+
+      document.getElementById("manageListsModal").classList.add("open");
+      updateModalTabButtons();
+      renderModalBody();
+    }
+
+    function closeManageModal() {
+      state.modalOpen = false;
+      document.getElementById("manageListsModal").classList.remove("open");
+    }
+
+    function updateModalTabButtons() {
+      document.querySelectorAll(".modal-tab-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.modalTab === state.modalTab);
+      });
+    }
+
+    function renderModalBody() {
+      const body = document.getElementById("modalBodyStage");
+      if (!body) return;
+
+      if (state.modalTab === "quickPaste") {
+        renderQuickPasteTab(body);
+      } else if (state.modalTab === "visualBuilder") {
+        renderVisualBuilderTab(body);
+      } else {
+        renderManageExportTab(body);
+      }
+    }
+
+    function renderQuickPastePreviewHTML(clusters) {
+      const totalWords = clusters.reduce((sum, c) => sum + c.words.length, 0);
+      if (clusters.length === 0) {
+        return '<div style="font-size:0.82rem; color:var(--ink-muted);">Type or paste clusters above to see a live preview...</div>';
+      }
+      return (
+        '<div class="preview-header"><span>Parsed Preview</span><span>' +
+        clusters.length +
+        " cluster" +
+        (clusters.length !== 1 ? "s" : "") +
+        " &middot; " +
+        totalWords +
+        " word" +
+        (totalWords !== 1 ? "s" : "") +
+        "</span></div>" +
+        clusters
+          .map((c) => {
+            return (
+              '<div class="preview-cluster-item">' +
+              '<div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-bottom:4px;">' +
+              "<strong>" +
+              escapeHTML(c.category) +
+              "</strong>" +
+              (c.context === "+" ? '<span class="badge badge-pos">+ Pos</span>' : "") +
+              (c.context === "-" ? '<span class="badge badge-neg">- Neg</span>' : "") +
+              (c.antonyms.length > 0
+                ? '<span class="chip-antonym" style="padding:1px 7px; font-size:0.74rem;"><span class="x-mark">X</span> ' +
+                  escapeHTML(c.antonyms.join(", ")) +
+                  "</span>"
+                : "") +
+              (c.related.length > 0
+                ? '<span class="chip-related" style="padding:1px 7px; font-size:0.74rem;">+ ' +
+                  escapeHTML(c.related.join(", ")) +
+                  "</span>"
+                : "") +
+              "</div>" +
+              '<div style="color:var(--ink-secondary);">' +
+              c.words
+                .map(
+                  (w) =>
+                    escapeHTML(w.word) +
+                    (w.tag === "IMP"
+                      ? ' <span class="badge badge-imp" style="padding:1px 5px; font-size:0.68rem;">IMP</span>'
+                      : w.tag === "new"
+                      ? ' <span class="badge badge-new" style="padding:1px 5px; font-size:0.68rem;">new</span>'
+                      : "")
+                )
+                .join(", ") +
+              "</div>" +
+              "</div>"
+            );
+          })
+          .join("")
+      );
+    }
+
+    function renderQuickPasteTab(container) {
+      if (ALL_LIST_NAMES.length === 0) {
+        state.qpTargetMode = "new";
+      } else if (!ALL_LIST_NAMES.includes(state.qpExistingList)) {
+        state.qpExistingList = ALL_LIST_NAMES[0];
+      }
+      const parsed = parseQuickPasteText(state.qpText);
+
+      container.innerHTML =
+        '<div class="form-row">' +
+        '<div class="form-group">' +
+        '<label class="form-label">Destination</label>' +
+        '<select class="form-select" id="qpTargetMode">' +
+        '<option value="new" ' +
+        (state.qpTargetMode === "new" ? "selected" : "") +
+        ">Create New List</option>" +
+        '<option value="existing" ' +
+        (state.qpTargetMode === "existing" ? "selected" : "") +
+        ">Add to Existing List</option>" +
+        "</select>" +
+        "</div>" +
+        '<div class="form-group">' +
+        (state.qpTargetMode === "new"
+          ? '<label class="form-label" for="qpListNameInput">New List Name</label>' +
+            '<input type="text" class="form-input" id="qpListNameInput" value="' +
+            escapeHTML(state.qpListName) +
+            '" placeholder="e.g. List 5 or GRE High-Freq" />'
+          : '<label class="form-label" for="qpExistingSelect">Select Existing List</label>' +
+            '<select class="form-select" id="qpExistingSelect">' +
+            ALL_LIST_NAMES.map(
+              (l) =>
+                '<option value="' +
+                escapeHTML(l) +
+                '" ' +
+                (state.qpExistingList === l ? "selected" : "") +
+                ">" +
+                escapeHTML(l) +
+                "</option>"
+            ).join("") +
+            "</select>") +
+        "</div>" +
+        "</div>" +
+        '<div class="syntax-box">' +
+        '<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:4px;">' +
+        "<strong>Smart Cluster Format</strong>" +
+        '<button type="button" class="btn-ghost" id="btnLoadQpExample" style="min-height:28px; padding:3px 9px; font-size:0.75rem;">Load Example</button>' +
+        "</div>" +
+        "Line 1: <code>CATEGORY (+) | X Antonym1, Antonym2 | + Bonus1</code> &nbsp; (optional <code>(+)</code>/<code>(-)</code>, <code>| X ...</code>, <code>| + ...</code>)<br/>" +
+        "Line 2: <code>Word1, Word2 [IMP], Word3 [new]</code> &nbsp; &middot; &nbsp; Separate clusters with a blank line.<br/>" +
+        "Or single-word pipe lines: <code>Word | Category | - | X Antonym | + Bonus | IMP</code>" +
+        "</div>" +
+        '<div class="form-group">' +
+        '<label class="form-label" for="qpTextarea">Paste Vocabulary Clusters</label>' +
+        '<textarea class="form-textarea" id="qpTextarea" placeholder="TALKATIVE (-)\nGarrulous, Loquacious, Verbose [IMP]\n\nBRIEF / SHORT (+) | X Verbose\nConcise, Laconic, Succinct, Terse">' +
+        escapeHTML(state.qpText) +
+        "</textarea>" +
+        "</div>" +
+        '<div class="preview-panel" id="qpPreviewPanel">' +
+        renderQuickPastePreviewHTML(parsed) +
+        "</div>" +
+        '<div style="display:flex; justify-content:flex-end; gap:10px;">' +
+        '<button type="button" class="btn-ghost" id="btnQpClear">Clear</button>' +
+        '<button type="button" class="btn-primary-action" id="btnQpSave">Save List</button>' +
+        "</div>";
+
+      document.getElementById("qpTargetMode").addEventListener("change", (e) => {
+        state.qpTargetMode = e.target.value;
+        renderQuickPasteTab(container);
+      });
+
+      const listNameEl = document.getElementById("qpListNameInput");
+      if (listNameEl) {
+        listNameEl.addEventListener("input", (e) => {
+          state.qpListName = e.target.value;
+        });
+      }
+
+      const existingEl = document.getElementById("qpExistingSelect");
+      if (existingEl) {
+        existingEl.addEventListener("change", (e) => {
+          state.qpExistingList = e.target.value;
+        });
+      }
+
+      document.getElementById("btnLoadQpExample").addEventListener("click", () => {
+        state.qpText =
+          "TALKATIVE (-) | X Taciturn, Reticent\n" +
+          "Garrulous, Loquacious [IMP], Verbose, Voluble\n\n" +
+          "BRIEF / CONCISE (+) | X Verbose\n" +
+          "Laconic, Pithy [new], Succinct, Terse\n\n" +
+          "SECRET / HIDDEN | + Surreptitious\n" +
+          "Clandestine, Covert, Furtive";
+        renderQuickPasteTab(container);
+      });
+
+      document.getElementById("qpTextarea").addEventListener("input", (e) => {
+        state.qpText = e.target.value;
+        const preview = document.getElementById("qpPreviewPanel");
+        if (preview) {
+          preview.innerHTML = renderQuickPastePreviewHTML(parseQuickPasteText(state.qpText));
+        }
+      });
+
+      document.getElementById("btnQpClear").addEventListener("click", () => {
+        state.qpText = "";
+        renderQuickPasteTab(container);
+      });
+
+      document.getElementById("btnQpSave").addEventListener("click", () => {
+        const targetList =
+          state.qpTargetMode === "new" ? state.qpListName.trim() : state.qpExistingList;
+        if (!targetList) {
+          showToast("Please enter a list name.");
+          return;
+        }
+        const clustersToSave = parseQuickPasteText(state.qpText);
+        if (clustersToSave.length === 0) {
+          showToast("No valid clusters or words detected to save.");
+          return;
+        }
+
+        let nextId = getNextCustomId();
+        let addedCount = 0;
+        clustersToSave.forEach((c) => {
+          c.words.forEach((wObj) => {
+            const entry = {
+              id: nextId++,
+              list: targetList,
+              word: wObj.word,
+              category: c.category,
+              isCustom: true
+            };
+            if (c.context) entry.context = c.context;
+            if (c.antonyms && c.antonyms.length > 0) entry.antonyms = c.antonyms.slice();
+            if (c.related && c.related.length > 0) entry.related = c.related.slice();
+            if (wObj.tag) entry.tag = wObj.tag;
+            customEntries.push(entry);
+            addedCount++;
+          });
+        });
+
+        saveCustomEntries();
+        state.qpText = "";
+        state.selectedLists = new Set([targetList]);
+        state.filter = "all";
+        resetCurrentModeSession();
+        updateHeaderStats();
+        renderMainStage();
+        closeManageModal();
+        showToast("Added " + addedCount + " word" + (addedCount !== 1 ? "s" : "") + " to " + targetList + "!");
+      });
+    }
+
+    function renderVisualBuilderTab(container) {
+      if (ALL_LIST_NAMES.length === 0) {
+        state.vbTargetMode = "new";
+      } else if (!ALL_LIST_NAMES.includes(state.vbExistingList)) {
+        state.vbExistingList = ALL_LIST_NAMES[0];
+      }
+      container.innerHTML =
+        '<div class="form-row">' +
+        '<div class="form-group">' +
+        '<label class="form-label">Destination</label>' +
+        '<select class="form-select" id="vbTargetMode">' +
+        '<option value="new" ' +
+        (state.vbTargetMode === "new" ? "selected" : "") +
+        ">Create New List</option>" +
+        '<option value="existing" ' +
+        (state.vbTargetMode === "existing" ? "selected" : "") +
+        ">Add to Existing List</option>" +
+        "</select>" +
+        "</div>" +
+        '<div class="form-group">' +
+        (state.vbTargetMode === "new"
+          ? '<label class="form-label" for="vbListNameInput">New List Name</label>' +
+            '<input type="text" class="form-input" id="vbListNameInput" value="' +
+            escapeHTML(state.vbListName) +
+            '" placeholder="e.g. List 5" />'
+          : '<label class="form-label" for="vbExistingSelect">Select Existing List</label>' +
+            '<select class="form-select" id="vbExistingSelect">' +
+            ALL_LIST_NAMES.map(
+              (l) =>
+                '<option value="' +
+                escapeHTML(l) +
+                '" ' +
+                (state.vbExistingList === l ? "selected" : "") +
+                ">" +
+                escapeHTML(l) +
+                "</option>"
+            ).join("") +
+            "</select>") +
+        "</div>" +
+        "</div>" +
+        '<div id="vbClustersWrap">' +
+        state.vbClusters
+          .map((cl, idx) => {
+            return (
+              '<div class="builder-cluster-card" data-cluster-idx="' +
+              idx +
+              '">' +
+              '<div class="builder-cluster-head">' +
+              '<strong style="font-size:0.86rem; color:var(--accent-indigo);">Cluster #' +
+              (idx + 1) +
+              "</strong>" +
+              (state.vbClusters.length > 1
+                ? '<button type="button" class="btn-danger-ghost btn-remove-cluster" data-rm-idx="' +
+                  idx +
+                  '">Remove</button>'
+                : "") +
+              "</div>" +
+              '<div class="form-row">' +
+              '<div class="form-group">' +
+              '<label class="form-label">Category / Definition *</label>' +
+              '<input type="text" class="form-input vb-field" data-idx="' +
+              idx +
+              '" data-field="category" value="' +
+              escapeHTML(cl.category) +
+              '" placeholder="e.g. TALKATIVE (-)" />' +
+              "</div>" +
+              '<div class="form-group">' +
+              '<label class="form-label">Context &amp; Tag</label>' +
+              '<div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">' +
+              '<select class="form-select vb-field" data-idx="' +
+              idx +
+              '" data-field="context">' +
+              '<option value="" ' +
+              (cl.context === "" ? "selected" : "") +
+              ">Neutral</option>" +
+              '<option value="+" ' +
+              (cl.context === "+" ? "selected" : "") +
+              ">+ Positive</option>" +
+              '<option value="-" ' +
+              (cl.context === "-" ? "selected" : "") +
+              ">- Negative</option>" +
+              "</select>" +
+              '<select class="form-select vb-field" data-idx="' +
+              idx +
+              '" data-field="tag">' +
+              '<option value="" ' +
+              (cl.tag === "" ? "selected" : "") +
+              ">No Tag</option>" +
+              '<option value="IMP" ' +
+              (cl.tag === "IMP" ? "selected" : "") +
+              ">IMP</option>" +
+              '<option value="new" ' +
+              (cl.tag === "new" ? "selected" : "") +
+              ">new</option>" +
+              "</select>" +
+              "</div>" +
+              "</div>" +
+              "</div>" +
+              '<div class="form-group">' +
+              '<label class="form-label">Words * (comma or newline separated; optional [IMP] / [new])</label>' +
+              '<input type="text" class="form-input vb-field" data-idx="' +
+              idx +
+              '" data-field="words" value="' +
+              escapeHTML(cl.words) +
+              '" placeholder="e.g. Garrulous, Loquacious [IMP], Verbose" />' +
+              "</div>" +
+              '<div class="form-row" style="margin-bottom:0;">' +
+              '<div class="form-group" style="margin-bottom:0;">' +
+              '<label class="form-label">Antonyms (X, comma-separated)</label>' +
+              '<input type="text" class="form-input vb-field" data-idx="' +
+              idx +
+              '" data-field="antonyms" value="' +
+              escapeHTML(cl.antonyms) +
+              '" placeholder="e.g. Taciturn, Reticent" />' +
+              "</div>" +
+              '<div class="form-group" style="margin-bottom:0;">' +
+              '<label class="form-label">Bonus / Related (+, comma-separated)</label>' +
+              '<input type="text" class="form-input vb-field" data-idx="' +
+              idx +
+              '" data-field="related" value="' +
+              escapeHTML(cl.related) +
+              '" placeholder="e.g. Voluble, Effusive" />' +
+              "</div>" +
+              "</div>" +
+              "</div>"
+            );
+          })
+          .join("") +
+        "</div>" +
+        '<div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; margin-top:12px;">' +
+        '<button type="button" class="btn-ghost" id="btnVbAddCluster">+ Add Another Cluster</button>' +
+        '<button type="button" class="btn-primary-action" id="btnVbSave">Save Clusters to List</button>' +
+        "</div>";
+
+      document.getElementById("vbTargetMode").addEventListener("change", (e) => {
+        state.vbTargetMode = e.target.value;
+        renderVisualBuilderTab(container);
+      });
+
+      const vbNameEl = document.getElementById("vbListNameInput");
+      if (vbNameEl) {
+        vbNameEl.addEventListener("input", (e) => {
+          state.vbListName = e.target.value;
+        });
+      }
+
+      const vbExistEl = document.getElementById("vbExistingSelect");
+      if (vbExistEl) {
+        vbExistEl.addEventListener("change", (e) => {
+          state.vbExistingList = e.target.value;
+        });
+      }
+
+      container.querySelectorAll(".vb-field").forEach((el) => {
+        const handler = (e) => {
+          const idx = Number(e.target.dataset.idx);
+          const field = e.target.dataset.field;
+          if (state.vbClusters[idx]) {
+            state.vbClusters[idx][field] = e.target.value;
+          }
+        };
+        el.addEventListener("input", handler);
+        el.addEventListener("change", handler);
+      });
+
+      container.querySelectorAll(".btn-remove-cluster").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.dataset.rmIdx);
+          state.vbClusters.splice(idx, 1);
+          renderVisualBuilderTab(container);
+        });
+      });
+
+      document.getElementById("btnVbAddCluster").addEventListener("click", () => {
+        state.vbClusters.push({
+          category: "",
+          words: "",
+          context: "",
+          antonyms: "",
+          related: "",
+          tag: ""
+        });
+        renderVisualBuilderTab(container);
+      });
+
+      document.getElementById("btnVbSave").addEventListener("click", () => {
+        const targetList =
+          state.vbTargetMode === "new" ? state.vbListName.trim() : state.vbExistingList;
+        if (!targetList) {
+          showToast("Please enter a list name.");
+          return;
+        }
+
+        let nextId = getNextCustomId();
+        let addedCount = 0;
+
+        state.vbClusters.forEach((cl) => {
+          const cat = cl.category.trim();
+          const rawWords = cl.words
+            .split(/[\n,]+/)
+            .map((w) => w.trim())
+            .filter(Boolean);
+          if (!cat || rawWords.length === 0) return;
+
+          const antonyms = cl.antonyms
+            .split(",")
+            .map((s) => s.trim())
+            .filter(Boolean);
+          const related = cl.related
+            .split(",")
+            .map((s) => s.trim())
+            .filter(Boolean);
+
+          rawWords.forEach((rw) => {
+            const parsedWord = parseWordWithTag(rw, cl.tag || undefined);
+            if (!parsedWord.word) return;
+            const entry = {
+              id: nextId++,
+              list: targetList,
+              word: parsedWord.word,
+              category: cat,
+              isCustom: true
+            };
+            if (cl.context) entry.context = cl.context;
+            if (antonyms.length > 0) entry.antonyms = antonyms.slice();
+            if (related.length > 0) entry.related = related.slice();
+            if (parsedWord.tag) entry.tag = parsedWord.tag;
+            customEntries.push(entry);
+            addedCount++;
+          });
+        });
+
+        if (addedCount === 0) {
+          showToast("Please fill in at least one Category and Word.");
+          return;
+        }
+
+        saveCustomEntries();
+        state.vbClusters = [
+          { category: "", words: "", context: "", antonyms: "", related: "", tag: "" }
+        ];
+        state.selectedLists = new Set([targetList]);
+        state.filter = "all";
+        resetCurrentModeSession();
+        updateHeaderStats();
+        renderMainStage();
+        closeManageModal();
+        showToast("Saved " + addedCount + " word" + (addedCount !== 1 ? "s" : "") + " to " + targetList + "!");
+      });
+    }
+
+    function downloadJSON(filename, dataObj) {
+      const blob = new Blob([JSON.stringify(dataObj, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function importEntriesFromJSONString(jsonStr) {
+      try {
+        const parsed = JSON.parse(jsonStr);
+        const items = Array.isArray(parsed)
+          ? parsed
+          : Array.isArray(parsed.entries)
+          ? parsed.entries
+          : null;
+        if (!items || items.length === 0) {
+          showToast("Invalid JSON format or empty list.");
+          return false;
+        }
+
+        let nextId = getNextCustomId();
+        let importedCount = 0;
+        const importedLists = new Set();
+
+        items.forEach((raw) => {
+          if (!raw || !raw.word || !raw.category) return;
+          const listName = String(raw.list || getNextSuggestedListName()).trim();
+          const entry = {
+            id: nextId++,
+            list: listName,
+            word: String(raw.word).trim(),
+            category: String(raw.category).trim(),
+            isCustom: true
+          };
+          if (raw.context === "+" || raw.context === "-") entry.context = raw.context;
+          if (Array.isArray(raw.antonyms) && raw.antonyms.length > 0) {
+            entry.antonyms = raw.antonyms.map((s) => String(s).trim()).filter(Boolean);
+          }
+          if (Array.isArray(raw.related) && raw.related.length > 0) {
+            entry.related = raw.related.map((s) => String(s).trim()).filter(Boolean);
+          }
+          if (raw.tag === "IMP" || raw.tag === "new") entry.tag = raw.tag;
+          customEntries.push(entry);
+          importedLists.add(listName);
+          importedCount++;
+        });
+
+        if (importedCount === 0) {
+          showToast("No valid vocabulary entries found in JSON.");
+          return false;
+        }
+
+        saveCustomEntries();
+        updateHeaderStats();
+        renderMainStage();
+        showToast(
+          "Imported " +
+            importedCount +
+            " word" +
+            (importedCount !== 1 ? "s" : "") +
+            " across " +
+            importedLists.size +
+            " list(s)!"
+        );
+        return true;
+      } catch (err) {
+        showToast("Could not parse JSON. Please check syntax.");
+        return false;
+      }
+    }
+
+    function renderManageExportTab(container) {
+      const listCardsHTML =
+        ALL_LIST_NAMES.length === 0
+          ? '<div style="font-size:0.84rem; color:var(--ink-muted); padding:10px 0;">No active lists. Create a new list or restore built-in lists below.</div>'
+          : ALL_LIST_NAMES.map((listName) => {
+              const isBuiltin = isBuiltInList(listName);
+              const items = VOCAB_DATA.filter((i) => i.list === listName);
+              const mCount = items.filter((i) => state.mastered.has(i.id)).length;
+              const isConfirmingDelete = state.manageDeleteConfirm === listName;
+              const isRenaming = state.manageRenameList === listName;
+
+              return (
+                '<div class="manage-list-card">' +
+                '<div class="manage-list-top">' +
+                '<div class="manage-list-info">' +
+                (isRenaming
+                  ? '<input type="text" class="form-input" id="renameListInput" style="width:180px; min-height:32px; padding:4px 8px;" value="' +
+                    escapeHTML(state.manageRenameValue) +
+                    '" />' +
+                    '<button type="button" class="btn-accent" id="btnSaveRename" style="min-height:32px; padding:4px 10px;">Save</button>' +
+                    '<button type="button" class="btn-ghost" id="btnCancelRename" style="min-height:32px; padding:4px 10px;">Cancel</button>'
+                  : "<strong>" +
+                    escapeHTML(listName) +
+                    "</strong>" +
+                    '<span class="badge ' +
+                    (isBuiltin ? "badge-list" : "badge-custom") +
+                    '">' +
+                    (isBuiltin ? "Built-in" : "Custom") +
+                    "</span>" +
+                    '<span style="font-size:0.8rem; color:var(--ink-muted);">' +
+                    items.length +
+                    " words &middot; " +
+                    mCount +
+                    " mastered</span>") +
+                "</div>" +
+                '<div class="manage-list-actions">' +
+                '<button type="button" class="btn-ghost btn-add-to-list" data-target-list="' +
+                escapeHTML(listName) +
+                '" style="min-height:32px; padding:4px 10px; font-size:0.78rem;">+ Add Words</button>' +
+                '<button type="button" class="btn-ghost btn-rename-list" data-rename-list="' +
+                escapeHTML(listName) +
+                '" style="min-height:32px; padding:4px 10px; font-size:0.78rem;">Rename</button>' +
+                '<button type="button" class="btn-ghost btn-export-one" data-export-list="' +
+                escapeHTML(listName) +
+                '" style="min-height:32px; padding:4px 10px; font-size:0.78rem;">Export JSON</button>' +
+                '<button type="button" class="btn-danger-ghost btn-delete-list" data-delete-list="' +
+                escapeHTML(listName) +
+                '">Delete</button>' +
+                "</div>" +
+                "</div>" +
+                (isConfirmingDelete
+                  ? '<div class="inline-confirm-row">' +
+                    '<span>Delete "' +
+                    escapeHTML(listName) +
+                    '" (' +
+                    items.length +
+                    " words)?</span>" +
+                    '<div style="display:flex; gap:6px;">' +
+                    '<button type="button" class="btn-confirm-yes" id="btnConfirmDelListYes">Confirm Delete</button>' +
+                    '<button type="button" class="btn-confirm-no" id="btnConfirmDelListNo">Cancel</button>' +
+                    "</div>" +
+                    "</div>"
+                  : "") +
+                "</div>"
+              );
+            }).join("");
+
+      const deletedBuiltIns = listConfig.deletedBuiltInLists;
+      const restoreSectionHTML =
+        deletedBuiltIns.length > 0
+          ? '<div class="backup-section" style="margin-top:0; margin-bottom:14px; background:var(--accent-indigo-bg); border-color:var(--accent-indigo-border);">' +
+            '<div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px;">' +
+            '<span class="form-label" style="margin:0; color:var(--accent-indigo);">Deleted Built-in Lists (' +
+            deletedBuiltIns.length +
+            ")</span>" +
+            '<button type="button" class="btn-accent" id="btnRestoreAllBuiltIn" style="min-height:30px; padding:4px 10px; font-size:0.76rem;">Restore All Built-in Lists</button>' +
+            "</div>" +
+            '<div style="display:flex; flex-wrap:wrap; gap:8px;">' +
+            deletedBuiltIns
+              .map(
+                (origName) =>
+                  '<button type="button" class="btn-ghost btn-restore-one" data-restore-orig="' +
+                  escapeHTML(origName) +
+                  '" style="min-height:32px; padding:4px 10px; font-size:0.78rem;">Restore ' +
+                  escapeHTML(getBuiltInDisplayName(origName)) +
+                  "</button>"
+              )
+              .join("") +
+            "</div>" +
+            "</div>"
+          : "";
+
+      container.innerHTML =
+        restoreSectionHTML +
+        '<div style="margin-bottom:14px;">' +
+        '<div class="form-label" style="margin-bottom:8px;">All Vocabulary Lists (' +
+        ALL_LIST_NAMES.length +
+        ")</div>" +
+        listCardsHTML +
+        "</div>" +
+        '<div class="backup-section">' +
+        '<div class="form-label" style="margin-bottom:8px;">Backup &amp; Restore Custom Lists (JSON)</div>' +
+        '<div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px;">' +
+        '<button type="button" class="btn-ghost" id="btnExportAllCustom">Export All Custom Lists (.json)</button>' +
+        '<label class="btn-ghost" style="cursor:pointer;">' +
+        '<span>Import JSON File</span>' +
+        '<input type="file" id="inputImportJsonFile" accept=".json,application/json" style="display:none;" />' +
+        "</label>" +
+        "</div>" +
+        '<div class="form-group" style="margin-bottom:8px;">' +
+        '<label class="form-label" for="pasteJsonArea">Or Paste JSON Array Here</label>' +
+        '<textarea class="form-textarea" id="pasteJsonArea" style="min-height:85px;" placeholder=\'[{"list":"List 5","word":"Laconic","category":"BRIEF (+)","antonyms":["Verbose"]}]\'></textarea>' +
+        "</div>" +
+        '<button type="button" class="btn-primary-action" id="btnImportPastedJson" style="min-height:36px; padding:7px 14px; font-size:0.82rem;">Import Pasted JSON</button>' +
+        "</div>";
+
+      // Wire Restore Built-in Lists
+      const btnRestoreAll = document.getElementById("btnRestoreAllBuiltIn");
+      if (btnRestoreAll) {
+        btnRestoreAll.addEventListener("click", () => {
+          restoreAllBuiltInLists();
+          renderManageExportTab(container);
+        });
+      }
+      container.querySelectorAll(".btn-restore-one").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          restoreBuiltInList(btn.dataset.restoreOrig);
+          renderManageExportTab(container);
+        });
+      });
+
+      // Wire Add Words
+      container.querySelectorAll(".btn-add-to-list").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          openManageModal("quickPaste", btn.dataset.targetList);
+        });
+      });
+
+      // Wire Rename
+      container.querySelectorAll(".btn-rename-list").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.manageRenameList = btn.dataset.renameList;
+          state.manageRenameValue = btn.dataset.renameList;
+          state.manageDeleteConfirm = null;
+          renderManageExportTab(container);
+        });
+      });
+
+      const renameInput = document.getElementById("renameListInput");
+      if (renameInput) {
+        renameInput.focus();
+        renameInput.addEventListener("input", (e) => {
+          state.manageRenameValue = e.target.value;
+        });
+      }
+
+      const btnSaveRename = document.getElementById("btnSaveRename");
+      if (btnSaveRename) {
+        btnSaveRename.addEventListener("click", () => {
+          const oldName = state.manageRenameList;
+          const newName = state.manageRenameValue.trim();
+          if (!newName) {
+            showToast("List name cannot be empty.");
+            return;
+          }
+          if (newName !== oldName && ALL_LIST_NAMES.includes(newName)) {
+            showToast("A list with that name already exists.");
+            return;
+          }
+          const origBuiltIn = getOriginalBuiltInName(oldName);
+          if (origBuiltIn) {
+            listConfig.renamedBuiltInLists[origBuiltIn] = newName;
+          }
+          customEntries.forEach((e) => {
+            if (e.list === oldName) e.list = newName;
+          });
+          if (state.selectedLists.has(oldName)) {
+            state.selectedLists.delete(oldName);
+            state.selectedLists.add(newName);
+          }
+          state.manageRenameList = null;
+          saveCustomEntries();
+          updateHeaderStats();
+          renderMainStage();
+          renderManageExportTab(container);
+          showToast('Renamed list to "' + newName + '".');
+        });
+      }
+
+      const btnCancelRename = document.getElementById("btnCancelRename");
+      if (btnCancelRename) {
+        btnCancelRename.addEventListener("click", () => {
+          state.manageRenameList = null;
+          renderManageExportTab(container);
+        });
+      }
+
+      // Wire Export Single List
+      container.querySelectorAll(".btn-export-one").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const listName = btn.dataset.exportList;
+          const entries = VOCAB_DATA.filter((e) => e.list === listName);
+          downloadJSON(listName.replace(/\s+/g, "_").toLowerCase() + ".json", entries);
+          showToast('Exported "' + listName + '" as JSON.');
+        });
+      });
+
+      // Wire Delete List (Inline Confirmation)
+      container.querySelectorAll(".btn-delete-list").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.manageDeleteConfirm = btn.dataset.deleteList;
+          state.manageRenameList = null;
+          renderManageExportTab(container);
+        });
+      });
+
+      const btnDelYes = document.getElementById("btnConfirmDelListYes");
+      if (btnDelYes) {
+        btnDelYes.addEventListener("click", () => {
+          deleteListByName(state.manageDeleteConfirm);
+          renderManageExportTab(container);
+        });
+      }
+
+      const btnDelNo = document.getElementById("btnConfirmDelListNo");
+      if (btnDelNo) {
+        btnDelNo.addEventListener("click", () => {
+          state.manageDeleteConfirm = null;
+          renderManageExportTab(container);
+        });
+      }
+
+      // Wire Export All Custom
+      document.getElementById("btnExportAllCustom").addEventListener("click", () => {
+        if (customEntries.length === 0) {
+          showToast("You don't have any custom lists to export yet.");
+          return;
+        }
+        downloadJSON("vocab_notebook_custom_lists.json", customEntries);
+        showToast("Exported all custom lists (" + customEntries.length + " words).");
+      });
+
+      // Wire Import File
+      document.getElementById("inputImportJsonFile").addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          if (importEntriesFromJSONString(String(reader.result || ""))) {
+            renderManageExportTab(container);
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      // Wire Import Pasted JSON
+      document.getElementById("btnImportPastedJson").addEventListener("click", () => {
+        const val = document.getElementById("pasteJsonArea").value.trim();
+        if (!val) {
+          showToast("Please paste JSON data first.");
+          return;
+        }
+        if (importEntriesFromJSONString(val)) {
+          renderManageExportTab(container);
+        }
+      });
+    }
+
+    /* ==========================================================================
+       10. MAIN STAGE ROUTER & GLOBAL EVENT WIRING
+       ========================================================================== */
+    function renderMainStage() {
+      const stage = document.getElementById("mainStage");
+      if (!stage) return;
+
+      if (ALL_LIST_NAMES.length === 0) {
+        stage.innerHTML =
+          '<div class="empty-state-card">' +
+          "<h2>No Vocabulary Lists Active</h2>" +
+          '<p class="summary-subtitle">All vocabulary lists have been deleted. Add a new custom list or restore the built-in Lists 1–4 to continue studying.</p>' +
+          '<div class="summary-actions">' +
+          '<button type="button" class="btn-primary-action" id="btnEmptyAddList">+ Add New List</button>' +
+          (listConfig.deletedBuiltInLists.length > 0
+            ? '<button type="button" class="btn-ghost" id="btnEmptyRestoreBuiltIn">Restore Built-in Lists</button>'
+            : "") +
+          "</div>" +
+          "</div>";
+
+        document.getElementById("btnEmptyAddList").addEventListener("click", () => {
+          openManageModal("quickPaste");
+        });
+        const btnRestore = document.getElementById("btnEmptyRestoreBuiltIn");
+        if (btnRestore) {
+          btnRestore.addEventListener("click", () => {
+            restoreAllBuiltInLists();
+          });
+        }
+        return;
+      }
+
+      if (state.mode === "flashcards") {
+        renderFlashcardsMode(stage);
+      } else if (state.mode === "categoryQuiz") {
+        renderCategoryQuizMode(stage);
+      } else if (state.mode === "bonusDrill") {
+        renderBonusDrillMode(stage);
+      } else if (state.mode === "wordTable") {
+        renderWordTableMode(stage);
+      }
+    }
+
+    // Mode Tabs
+    document.querySelectorAll(".mode-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const nextMode = tab.dataset.mode;
+        if (state.mode === nextMode) return;
+        state.mode = nextMode;
+        document.querySelectorAll(".mode-tab").forEach((t) => {
+          t.classList.toggle("active", t.dataset.mode === nextMode);
+        });
+        resetCurrentModeSession();
+        renderMainStage();
+      });
+    });
+
+    // Manage Lists Modal Triggers
+    document.getElementById("btnOpenManageModal").addEventListener("click", () => {
+      openManageModal("quickPaste");
+    });
+
+    document.getElementById("btnCloseManageModal").addEventListener("click", closeManageModal);
+
+    document.getElementById("manageListsModal").addEventListener("click", (e) => {
+      if (e.target === e.currentTarget) {
+        closeManageModal();
+      }
+    });
+
+    document.querySelectorAll(".modal-tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.modalTab = btn.dataset.modalTab;
+        updateModalTabButtons();
+        renderModalBody();
+      });
+    });
+
+    // Symbol Legend Toggle
+    document.getElementById("btnToggleLegend").addEventListener("click", () => {
+      const legend = document.getElementById("symbolLegend");
+      const btn = document.getElementById("btnToggleLegend");
+      const isOpen = legend.classList.toggle("open");
+      btn.classList.toggle("active", isOpen);
+      btn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    });
+
+    // Multi-select Lists Toggle
+    document.getElementById("chkMultiSelectLists").addEventListener("change", (e) => {
+      state.multiSelectLists = e.target.checked;
+      renderListSelectorPills();
+    });
+
+    // Reset Progress Inline Bar
+    document.getElementById("btnOpenReset").addEventListener("click", () => {
+      document.getElementById("resetConfirmBar").classList.add("open");
+    });
+
+    document.getElementById("btnResetNo").addEventListener("click", () => {
+      document.getElementById("resetConfirmBar").classList.remove("open");
+    });
+
+    document.getElementById("btnResetYes").addEventListener("click", () => {
+      state.mastered.clear();
+      state.needsPractice.clear();
+      saveProgress();
+      document.getElementById("resetConfirmBar").classList.remove("open");
+      resetCurrentModeSession();
+      updateHeaderStats();
+      renderMainStage();
+      showToast("All progress has been reset.");
+    });
+
+    // Global Keyboard Shortcuts (Safely Disabled When Modal Is Open)
+    document.addEventListener("keydown", (e) => {
+      if (state.modalOpen) {
+        if (e.key === "Escape") {
+          closeManageModal();
+        }
+        return;
+      }
+
+      if (state.mode !== "flashcards" || state.fcCompleted) return;
+      const tag = document.activeElement ? document.activeElement.tagName : "";
+      if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA") return;
+
+      const deck = getActiveDeckItems(false);
+      if (deck.length === 0) return;
+
+      if (e.code === "Space") {
+        e.preventDefault();
+        state.fcFlipped = !state.fcFlipped;
+        const cardEl = document.getElementById("activeFlashcard");
+        if (cardEl) cardEl.classList.toggle("is-flipped", state.fcFlipped);
+      } else if (e.key === "ArrowRight") {
+        e.preventDefault();
+        advanceFlashcard(deck.length, 1);
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        advanceFlashcard(deck.length, -1);
+      } else if (e.key === "1") {
+        const current = deck[state.fcIndex];
+        if (current) {
+          markItemNeedsPractice(current.id);
+          state.fcSessionMissed.add(current.id);
+          state.fcSessionReviewed.add(current.id);
+          advanceFlashcard(deck.length, 1);
+        }
+      } else if (e.key === "2") {
+        const current = deck[state.fcIndex];
+        if (current) {
+          markItemMastered(current.id);
+          state.fcSessionMissed.delete(current.id);
+          state.fcSessionReviewed.add(current.id);
+          advanceFlashcard(deck.length, 1);
+        }
+      }
+    });
+
+    // Initial Boot
+    updateHeaderStats();
+    renderMainStage();
+    loadFromCloud();
+  </script>
+</body>
+</html>
